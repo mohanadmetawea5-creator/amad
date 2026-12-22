@@ -31,6 +31,11 @@ function tooMany(ip) {
 }
 
 export default async function handler(req, res) {
+  if (req.method === 'GET') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ ready: !!process.env.ANTHROPIC_API_KEY });
+  }
   const origin = req.headers.origin || '', same = origin === `https://${req.headers.host}`;
   if (!same && !ALLOWED.includes(origin)) return res.status(403).json({ error: 'origin' });
   res.setHeader('Access-Control-Allow-Origin', origin);
