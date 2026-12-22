@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أول سهم</title>
-<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. White with a metallic navy panel. Also called a stock market simulator or paper trading app.">
+<title>أمد AMAD</title>
+<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. White with a metallic navy panel and a silver logo. Also called a stock market simulator or paper trading app.">
 <meta name="description" content="اتعلم الاستثمار بفلوس افتراضية، وارجع بالزمن وشوف فلوسك كانت هتبقى كام.">
-<meta property="og:title" content="أول سهم: اتعلم الاستثمار من غير ما تخاطر">
+<meta property="og:title" content="أمد AMAD | استثمر على مهلك">
 <meta property="og:description" content="ارجع بالزمن لسنة 2015 وشوف 50 ألف جنيه كانت هتبقى كام في الأسهم والدهب والدولار.">
-<meta property="og:image" content="https://mohanadmetawea5-creator.github.io/awwal-sahm/icon-512.png">
-<meta name="theme-color" content="#142e56">
+<meta property="og:image" content="https://mohanadmetawea5-creator.github.io/awwal-sahm/og.jpg">
+<meta name="theme-color" content="#0a1a35">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
 <style>
@@ -31,8 +31,12 @@ bdi{white-space:nowrap}
 <body>
 <style>
 header .w{display:flex;align-items:center;gap:10px;min-height:66px}
-header strong{font-size:22px;margin-inline-end:auto}
-header select,header button,.fld{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 12px}
+header{background:#0a1a35;color:#fff}header .w{min-height:78px!important}
+header strong{margin-inline-end:auto;display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:baseline;line-height:1.25;font-weight:400}
+header strong b,header strong small{background:linear-gradient(100deg,#fff,#b9c4d3 45%,#f6f8fb 62%,#aab6c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+header b{font-size:29px;font-weight:700;padding-block:12px 4px;margin-block:-10px -2px}header small{font-size:13px}header [lang=en]{direction:ltr;letter-spacing:.2em}header strong span{grid-column:1/-1;font-size:13px;color:#c5cfdd}
+header :focus-visible{outline-color:#fff}
+.fld{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 12px}header select,header button{min-height:44px;border:1px solid #ffffff4d;border-radius:10px;background:#0a1a35;color:#fff;padding:4px 10px}
 #note{background:var(--soft);font-size:14px;padding-block:8px}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav a{flex:1;max-width:180px;min-height:60px;display:grid;place-items:center;text-decoration:none;color:var(--mut);font-size:15px;border-top:3px solid transparent}
@@ -111,7 +115,7 @@ const CO=[
 ].map(a=>({id:a[0],c:a[1],n:[a[2],a[3]],d:[a[4],a[5]],p:a[6]}));
 const by=Object.fromEntries(CO.map(c=>[c.id,c]));
 const T={
-brand:['أول سهم','Awwal Sahm'],note:['تدريب بفلوس افتراضية. الأسعار والعمولات وأسعار العملات كلها أمثلة وليست بيانات حقيقية.','Practice with virtual money. All prices, fees and exchange rates are examples, not real data.'],
+tag:['استثمر على مهلك','Invest with time'],note:['تدريب بفلوس افتراضية. الأسعار والعمولات وأسعار العملات كلها أمثلة وليست بيانات حقيقية.','Practice with virtual money. All prices, fees and exchange rates are examples, not real data.'],
 home:['محفظتي','Portfolio'],time:['آلة الزمن','Time'],tools:['أدوات','Tools'],
 noteT:['أرقام تاريخية حقيقية بنهاية كل سنة. اللي حصل زمان مش ضمان للي جاي.','Real year-end figures from the past. What happened before does not predict what comes next.'],noteL:['محتوى تعليمي، ومش نصيحة استثمارية.','Educational content, not investment advice.'],market:['الشركات','Stocks'],learn:['اتعلم','Learn'],orders:['العمليات','Activity'],
 total:['إجمالي محفظتك','Your portfolio'],cash:['نقدي متاح','Available cash'],gain:['المكسب أو الخسارة','Gain or loss'],day:['يوم التدريب','Practice day'],
@@ -205,7 +209,7 @@ let sc={},fb={r:'',a:'',b:''};
 function scOut(){const n=Object.keys(sc).length,yes=SC.map((q,i)=>sc[i]===1?q:0).filter(Boolean),stop=yes.some(q=>q[1]===2);
   if(!yes.length&&n<SC.length)return`<p class="mut" style="margin-top:14px">${L(`جاوب على كل الأسئلة. فاضل ${SC.length-n}.`,`Answer every question. ${SC.length-n} left.`)}</p>`;
   return`<div class="res" role="status"><h3>${stop?L('ماتحولش أي فلوس. دي علامة نصب خطيرة.','Do not send any money. This is a serious scam sign.'):yes.length?L('استنى. فيه حاجة لازم تتأكد منها الأول.','Wait. Something needs checking first.'):L('ماظهرتش علامات من دي، لكن ده مش معناه إن العرض آمن.','None of these signs showed up, but that does not mean the offer is safe.')}</h3><p style="margin-top:8px">${L('اتأكد بنفسك من اسم الشركة وترخيصها على موقع الهيئة العامة للرقابة المالية. اكتب العنوان بإيدك، وماتعتمدش على لينك أو صورة ترخيص بعتوهالك.','Check the company name and licence yourself on the Financial Regulatory Authority website. Type the address yourself, and do not rely on a link or licence photo they sent you.')} <a href="https://fra.gov.eg" target="_blank" rel="noopener" style="color:inherit"><bdi>fra.gov.eg</bdi></a></p>${stop?`<p style="margin-top:8px">${L('لو حولت فلوس بالفعل: كلم البنك أو شركة المحفظة فورًا، وماتدفعش أي مبلغ تاني، واحتفظ بالرسايل والإيصالات، وبلّغ الشرطة.','If you already paid: call your bank or wallet provider now, pay nothing more, keep messages and receipts, and report it to the police.')}</p>`:''}</div>`}
-const fbText=()=>L('رأيي في تطبيق أول سهم','My feedback on Awwal Sahm')+`\n${L('التقييم','Rating')}: ${fb.r||'-'}/5\n${L('اللي ماكانش واضح','What was unclear')}: ${fb.a||'-'}\n${L('عايز أشوف إيه','What I want to see')}: ${fb.b||'-'}`;
+const fbText=()=>L('رأيي في تطبيق أمد','My feedback on AMAD')+`\n${L('التقييم','Rating')}: ${fb.r||'-'}/5\n${L('اللي ماكانش واضح','What was unclear')}: ${fb.a||'-'}\n${L('عايز أشوف إيه','What I want to see')}: ${fb.b||'-'}`;
 let filt='',query='';
 const V={
 home(){
@@ -240,7 +244,7 @@ const view=()=>V[location.hash.slice(1)]?location.hash.slice(1):'home';
 function list(){const s=query.trim().toLowerCase(),a=CO.filter(c=>(!filt||c.c===filt)&&(!s||(c.id+' '+c.n.join(' ')).toLowerCase().includes(s)));$('list').innerHTML=a.map(c=>row(c.id)).join('')||`<p>${t('nores')}</p>`}
 function render(){
   document.documentElement.lang=S.lang?'en':'ar';document.documentElement.dir=S.lang?'ltr':'rtl';
-  $('brand').textContent=t('brand');$('notet').textContent=t({time:'noteT',tools:'noteL',learn:'noteL'}[view()]||'note');$('lang').textContent=S.lang?'العربية':'English';
+  $('brand').innerHTML=(S.lang?'<b lang="en">AMAD</b><small lang="ar">أمد</small>':'<b lang="ar">أمد</b><small lang="en">AMAD</small>')+`<span>${t('tag')}</span>`;document.title=S.lang?'AMAD أمد':'أمد AMAD';$('notet').textContent=t({time:'noteT',tools:'noteL',learn:'noteL'}[view()]||'note');$('lang').textContent=S.lang?'العربية':'English';
   $('cur').ariaLabel=t('curl');$('cur').innerHTML=Object.keys(FX).map(c=>`<option value="${c}" ${c===S.cur?'selected':''}>${c}</option>`).join('');
   const v=view();$('nav').innerHTML=['home','market','time','tools','learn'].map(k=>`<a href="#${k}" ${k===(v==='orders'?'home':v)?'aria-current="page"':''}>${t(k)}</a>`).join('');
   $('app').innerHTML=V[v]();if(v==='market'){$('q').value=query;list()}if(v==='tools'){gainOut();$('fa').value=fb.a;$('fbb').value=fb.b;$('fsend').href=wa(fbText())}
