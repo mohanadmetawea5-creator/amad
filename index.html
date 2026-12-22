@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أول سهم</title>
+<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People buy and sell shares of Egyptian, Saudi and Emirati companies with virtual money, move time forward, follow a portfolio and take short lessons. White with a yellow portfolio panel. Also called a stock market simulator, paper trading or virtual trading app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f4f5f6);--mut:light-dark(#56606b,#a5afb9);--line:light-dark(#e3e6e9,#2b333b);--soft:light-dark(#f3f4f5,#1a2027);--slab:#ffd84a;--up:light-dark(#0b7a43,#4fd08c);--dn:light-dark(#c0281c,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:22px;line-height:1.3}h3{font-size:17px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.b{min-height:46px;padding:8px 20px;border-radius:10px;border:1.5px solid var(--ink);background:none;font-weight:500}
+.p{background:var(--ink);color:var(--bg)}.b:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.mut{color:var(--mut);font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
+bdi{white-space:nowrap}
+.w{max-width:1120px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header .w{display:flex;align-items:center;gap:10px;min-height:66px}
+header strong{font-size:22px;margin-inline-end:auto}
+header select,header button,.fld{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:4px 12px}
+#note{background:var(--soft);font-size:14px;padding-block:8px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;max-width:180px;min-height:60px;display:grid;place-items:center;text-decoration:none;color:var(--mut);font-size:15px;border-top:3px solid transparent}
+nav a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+main{padding-bottom:100px;min-height:75vh}
+</style>
+<header><div class="w"><strong id="brand"></strong><select id="cur"></select><button id="lang"></button></div></header>
+<div id="note"><div class="w" id="notet"></div></div>
+<style>
+.slab{background:var(--slab);color:#101418;padding-block:28px 22px}
+.slab .big{font-size:clamp(38px,9vw,68px);font-weight:700;line-height:1.15}
+.slab .b{border-color:#101418}.slab .p{background:#101418;color:#fff}
+.slab .row{display:flex;flex-wrap:wrap;gap:10px 28px;margin-block:8px 18px}
+.slab svg{display:block;width:100%;height:110px;margin-bottom:14px}
+.act{display:flex;flex-wrap:wrap;gap:10px}
+section{padding-block:28px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;min-height:68px}
+.li b{display:block;font-weight:500;line-height:1.4}.li .e{text-align:end}.li svg{width:72px;height:30px}
+.step{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-width:0 0 1px;text-align:start}
+.step i{flex:none;width:26px;height:26px;border:2px solid var(--ink);border-radius:50%}.step.ok i{background:var(--slab);box-shadow:inset 0 0 0 4px var(--bg)}.step.ok span{color:var(--mut)}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin-block:4px 12px}.bar i{display:block;height:100%;background:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px}.chips button{min-height:44px;padding:4px 16px;border-radius:22px;border:1px solid var(--line);background:none}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input.fld{width:100%;min-height:50px;font-size:16px}
+details{border-bottom:1px solid var(--line);padding-block:6px}summary{min-height:48px;display:flex;align-items:center;gap:12px;font-weight:500;cursor:pointer}summary .mut{margin-inline-start:auto;font-weight:400}
+details p{max-width:65ch;margin-bottom:12px}.ans{display:grid;gap:8px;margin-block:10px 16px;max-width:560px}.ans .b{text-align:start;border-color:var(--line)}
+.warn{background:var(--soft);border-radius:10px;padding:12px 16px;margin-top:16px;font-size:15px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100vw);max-width:100vw;max-height:94dvh;border-radius:16px;overflow-y:auto}
+dialog::backdrop{background:#0009}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
+.d{padding:20px}.top{display:flex;gap:12px;align-items:start}.top>div{flex:1}
+.d svg{width:100%;height:150px;display:block;margin-block:12px}
+.q{display:flex;gap:8px}.q button{width:52px;flex:none;padding:0}.q input{text-align:center}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:14px 0}dd{margin:0;text-align:end;font-weight:500}
+.d .p{width:100%}#toast{position:fixed;inset:auto 16px 84px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;z-index:9}#toast:empty{display:none}
+</style>
+<main id="app"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Sample exchange rates: EGP per one unit
+const FX={EGP:1,SAR:13.8,AED:14.1,KWD:168,USD:52,EUR:60};
+const CN={EGP:['ج.م','EGP'],SAR:['ر.س','SAR'],AED:['د.إ','AED'],KWD:['د.ك','KWD'],USD:['$','USD'],EUR:['€','EUR']};
+const CTRY={EG:['مصر','Egypt','EGP'],SA:['السعودية','Saudi Arabia','SAR'],AE:['الإمارات','UAE','AED']};
+const FEE=.0025, START=100000, H=250;
+// id, country, name ar/en, description ar/en, sample price in local currency
+const CO=[
+['COMI','EG','البنك التجاري الدولي','CIB','بنك مصري خاص يقدم الحسابات والقروض للأفراد والشركات.','A private Egyptian bank serving people and companies.',100],
+['TMGH','EG','طلعت مصطفى القابضة','Talaat Moustafa Group','تبني وتدير مدنًا ومجتمعات سكنية وفنادق.','Builds and runs planned cities, housing and hotels.',60],
+['SWDY','EG','السويدي إليكتريك','Elsewedy Electric','تصنع الكابلات والمعدات الكهربائية وتنفذ مشروعات الطاقة.','Makes cables and electrical equipment and builds power projects.',80],
+['ETEL','EG','المصرية للاتصالات','Telecom Egypt','تقدم الإنترنت الأرضي والهاتف وخدمات الموبايل.','Provides landline, internet and mobile services.',50],
+['FWRY','EG','فوري','Fawry','خدمات دفع الفواتير والمدفوعات الإلكترونية.','Bill payment and electronic payment services.',10],
+['ABUK','EG','أبو قير للأسمدة','Abu Qir Fertilizers','تنتج الأسمدة للسوق المحلي والتصدير.','Produces fertilizers for Egypt and for export.',50],
+['JUFO','EG','جهينة','Juhayna','تنتج الألبان والزبادي والعصائر.','Makes milk, yoghurt and juice.',25],
+['ORWE','EG','النساجون الشرقيون','Oriental Weavers','تصنع السجاد وتبيعه في مصر وخارجها.','Makes carpets sold in Egypt and abroad.',25],
+['2222','SA','أرامكو السعودية','Saudi Aramco','تنتج النفط والغاز وتكررهما.','Produces and refines oil and gas.',25],
+['1120','SA','مصرف الراجحي','Al Rajhi Bank','بنك سعودي يقدم خدمات مصرفية إسلامية.','A Saudi bank offering Islamic banking.',100],
+['7010','SA','إس تي سي','stc','تقدم خدمات الموبايل والإنترنت.','Provides mobile and internet services.',40],
+['2280','SA','المراعي','Almarai','تنتج الألبان والمخبوزات والدواجن.','Makes dairy, bakery and poultry products.',50],
+['EMAAR','AE','إعمار العقارية','Emaar Properties','مطور عقاري ومراكز تجارية وفنادق.','Develops property, malls and hotels.',13],
+['DEWA','AE','كهرباء ومياه دبي','DEWA','تزود دبي بالكهرباء والمياه.','Supplies Dubai with electricity and water.',3],
+['ADNOCDIST','AE','أدنوك للتوزيع','ADNOC Distribution','تدير محطات وقود ومتاجر.','Runs fuel stations and convenience stores.',4]
+].map(a=>({id:a[0],c:a[1],n:[a[2],a[3]],d:[a[4],a[5]],p:a[6]}));
+const by=Object.fromEntries(CO.map(c=>[c.id,c]));
+const T={
+brand:['أول سهم','Awwal Sahm'],note:['تدريب بفلوس افتراضية. الأسعار والعمولات وأسعار العملات كلها أمثلة وليست بيانات حقيقية.','Practice with virtual money. All prices, fees and exchange rates are examples, not real data.'],
+home:['محفظتي','Portfolio'],market:['الشركات','Companies'],learn:['اتعلم','Learn'],orders:['العمليات','Activity'],
+total:['إجمالي محفظتك','Your portfolio'],cash:['نقدي متاح','Available cash'],gain:['المكسب أو الخسارة','Gain or loss'],day:['يوم التدريب','Practice day'],
+next:['اليوم التالي','Next day'],week:['تقديم 5 أيام','Skip 5 days'],nexth:['قدّم الوقت وشوف الأسعار بتتغير إزاي.','Move time forward to see prices change.'],
+first:['ابدأ من هنا','Start here'],s1:['اقرأ درس: يعني إيه سهم؟','Read: what is a share?'],s2:['اشتري أول سهم','Buy your first share'],s3:['قدّم الوقت يوم','Move forward one day'],s4:['وزّع على 3 شركات','Spread across 3 companies'],
+hold:['أسهمك','Your shares'],none:['لسه ماعندكش أسهم. اختار شركة تعرفها وابدأ بمبلغ صغير.','No shares yet. Pick a company you know and start small.'],browse:['شوف الشركات','Browse companies'],
+split:['فلوسك متوزعة فين','Where your money is'],search:['ابحث باسم الشركة أو الرمز','Search by company or symbol'],all:['الكل','All'],nores:['مفيش شركات بالاسم ده.','No companies match.'],
+sh:['سهم','shares'],buy:['شراء','Buy'],sell:['بيع','Sell'],qty:['عدد الأسهم','Number of shares'],price:['سعر السهم','Price per share'],sub:['قيمة الأسهم','Value of shares'],fee:['العمولة (مثال 0.25%)','Fee (example 0.25%)'],tot:['الإجمالي المدفوع','Total to pay'],get:['المبلغ المستلم','You receive'],left:['النقدي بعد العملية','Cash afterwards'],
+nocash:['النقدي المتاح مش كفاية. قلل العدد.','Not enough cash. Lower the number.'],nosh:['ماعندكش العدد ده من الأسهم.','You do not own that many shares.'],bad:['اكتب عدد صحيح من 1 أو أكثر.','Enter a whole number, 1 or more.'],
+own:['عندك','You own'],close:['إغلاق','Close'],bought:['تم الشراء التجريبي','Practice purchase done'],sold:['تم البيع التجريبي','Practice sale done'],
+chart:['آخر 60 يوم تدريب، بأسعار مثال','Last 60 practice days, example prices'],avg:['متوسط التكلفة شامل العمولة','Average cost including fees'],
+conc:['أكتر من نصف محفظتك في شركة واحدة. لو سعرها نزل، المحفظة كلها هتتأثر.','More than half of your portfolio is in one company. If it falls, everything feels it.'],
+noord:['العمليات اللي هتعملها هتظهر هنا.','Your trades will appear here.'],reset:['ابدأ من جديد','Start over'],reset2:['اضغط تاني لمسح كل حاجة','Press again to erase everything'],
+saved:['محفظتك محفوظة على الجهاز ده بس.','Your portfolio is saved on this device only.'],right:['صح.','Correct.'],wrong:['مش دي. جرّب تاني.','Not quite. Try again.'],done:['خلص','Done'],curl:['عملة العرض','Display currency'],
+fxn:['بالعملة المحلية','In local currency']};
+const LES=[
+[['يعني إيه سهم؟','What is a share?'],['السهم جزء صغير من ملكية شركة. لو الشركة كبرت، ممكن قيمة الجزء بتاعك تزيد، وممكن توزع جزء من أرباحها. ولو أداؤها ساء، قيمة السهم ممكن تنزل.','A share is a small piece of a company. If the company grows, your piece may be worth more, and it may pay out some profit. If it does badly, your share can lose value.'],['لما تشتري سهم، بقيت إيه؟','When you buy a share, what are you?'],[['شريك بجزء صغير في الشركة','A part owner of the company'],['دائن سلّف الشركة فلوس','Someone who lent it money']]],
+[['ليه السعر بيتحرك؟','Why do prices move?'],['السعر بيتحدد بين ناس عايزة تشتري وناس عايزة تبيع. أرباح الشركة وأخبارها والفايدة وسعر العملة كلها بتأثر. محدش يقدر يضمن السعر رايح فين.','Prices come from people wanting to buy and people wanting to sell. Profits, news, interest rates and currencies all matter. Nobody can guarantee where a price goes next.'],['حد ضمنلك مكسب من سهم. ده معناه إيه؟','Someone guarantees you a profit on a share. What does it mean?'],[['علامة خطر، مفيش مكسب مضمون','A warning sign, no profit is guaranteed'],['فرصة لازم تلحقها بسرعة','A chance to grab quickly']]],
+[['ماتحطش كل فلوسك في مكان واحد','Do not put it all in one place'],['لو كل فلوسك في شركة واحدة ووقعت، هتتأثر جامد. التوزيع على شركات وقطاعات مختلفة بيقلل الضرر، لكنه مابيمنعش الخسارة.','If all your money is in one company and it falls, you feel all of it. Spreading across companies and industries softens the damage but does not remove the risk.'],['توزيع الفلوس بيعمل إيه؟','What does spreading your money do?'],[['بيقلل تأثير خسارة شركة واحدة','Reduces the effect of one company falling'],['بيمنع الخسارة تمامًا','Prevents losses completely']]],
+[['العمولة بتاكل من المكسب','Fees eat into gains'],['ممكن تدفع عمولة في الشراء وعمولة في البيع. لو بتبيع وتشتري كتير، العمولات بتتجمع حتى لو السعر ثابت.','You may pay a fee when you buy and another when you sell. Trade often and fees add up, even if the price stays flat.'],['اشتريت وبعت بنفس السعر وفيه عمولة. النتيجة؟','You buy and sell at the same price, with fees. The result?'],[['خسارة بسيطة','A small loss'],['لا مكسب ولا خسارة','No gain and no loss']]],
+[['لو عايش بره مصر','If you live abroad'],['استثمارك في مصر بيتأثر بحاجتين: سعر السهم وسعر الجنيه قدام عملتك. السهم ممكن يطلع بالجنيه وقيمته بالريال أو الدولار تنزل. غيّر عملة العرض من فوق وشوف محفظتك بعملتك.','An investment in Egypt depends on two things: the share price and the pound against your currency. A share can rise in pounds and still be worth less in riyals or dollars. Change the display currency at the top to see yours.'],['السهم طلع 5% والجنيه نزل 10% قدام عملتك. قيمته بعملتك؟','The share rose 5% and the pound fell 10% against your currency. Its value to you?'],[['أقل','Lower'],['أعلى','Higher']]],
+[['قبل ما تستخدم فلوس حقيقية','Before you use real money'],['استخدم فلوس مش محتاجها قريب، بعد ما تأمّن مصاريفك والطوارئ. واتأكد إن الشركة اللي هتتعامل معاها مرخصة من الهيئة العامة للرقابة المالية. وماتبعتش فلوس لحساب شخصي.','Use money you will not need soon, after covering bills and emergencies. Check that the broker is licensed by the Financial Regulatory Authority. Never send money to a personal account.'],['أول حاجة تتأكد منها قبل التحويل؟','What do you check before sending money?'],[['إن الشركة مرخصة','That the broker is licensed'],['إن إعلانها منتشر','That its adverts are everywhere']]]
+];
+const KEY='awwal-sahm-v1',fresh=()=>({lang:0,cur:'EGP',cash:START,h:{},o:[],day:0,les:[],hist:[START]});
+let S=fresh();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=k=>T[k][S.lang],r2=x=>Math.round(x*100)/100;
+// Repeatable made-up price paths: same company and day always give the same price
+const paths={};
+function price(id,day){
+  let P=paths[id];
+  if(!P){let s=7;for(const ch of id)s=(s*31+ch.charCodeAt(0))>>>0;P=paths[id]={s,a:[1],
+    rnd(){this.s=(this.s+0x6D2B79F5)>>>0;let z=this.s;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return((z^z>>>14)>>>0)/4294967296}}}
+  while(P.a.length<=H+day)P.a.push(P.a.at(-1)*Math.exp((P.rnd()+P.rnd()+P.rnd()-1.5)*.032+.0002));
+  return Math.max(.01,r2(by[id].p*P.a[H+day]/P.a[H]));
+}
+const now=id=>price(id,S.day),fx=id=>FX[CTRY[by[id].c][2]],egp=id=>now(id)*fx(id);
+const worth=()=>S.cash+Object.entries(S.h).reduce((a,[id,x])=>a+x.q*egp(id),0);
+const num=(x,d=2)=>x.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
+const cash=(x,c,d=2)=>`<bdi>${num(x,d)} ${CN[c][S.lang]}</bdi>`;
+const M=(x,d=2)=>cash(x/FX[S.cur],S.cur,d);
+const cls=x=>x>0?'up':x<0?'dn':'';
+const pc=x=>`<bdi dir="ltr" class="${cls(x)}">${x>0?'▲ +':x<0?'▼ ':''}${num(x)}%</bdi>`;
+const chg=id=>(now(id)/price(id,S.day-1)-1)*100;
+const line=(a,w,h,sw=2,fill='')=>{const lo=Math.min(...a),hi=Math.max(...a),k=hi-lo||1,p=a.map((v,i)=>`${(i/(a.length-1||1)*w).toFixed(1)},${(h-4-(v-lo)/k*(h-8)).toFixed(1)}`).join(' ');
+  return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${fill?`<polygon points="0,${h} ${p} ${w},${h}" fill="${fill}"/>`:''}<polyline points="${p}" fill="none" stroke="currentColor" stroke-width="${sw}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
+const last=(id,n)=>Array.from({length:n},(_,i)=>price(id,S.day-n+1+i));
+function quote(id,q,side){const sub=r2(q*egp(id)),fee=r2(sub*FEE);return{sub,fee,tot:r2(side==='buy'?sub+fee:sub-fee)}}
+function check(id,q,side){if(!Number.isInteger(q)||q<1)return'bad';if(side==='buy')return quote(id,q,side).tot>S.cash?'nocash':'';return q>(S.h[id]?.q||0)?'nosh':''}
+function trade(id,q,side){
+  const er=check(id,q,side);if(er)return er;
+  const k=quote(id,q,side),x=S.h[id]||{q:0,cost:0};
+  if(side==='buy'){S.cash=r2(S.cash-k.tot);x.q+=q;x.cost=r2(x.cost+k.tot);S.h[id]=x}
+  else{S.cash=r2(S.cash+k.tot);x.cost=r2(x.cost*(1-q/x.q));x.q-=q;if(!x.q)delete S.h[id]}
+  S.o.unshift({id,q,side,p:now(id),tot:k.tot,day:S.day});S.hist[S.day]=r2(worth());save();return'';
+}
+function advance(n){while(n--){S.day++;S.hist[S.day]=r2(worth())}save();render()}
+const row=(id,own)=>{const c=by[id],x=S.h[id],v=own?x.q*egp(id):0;
+  return`<button class="li" data-co="${id}"><span><b>${c.n[S.lang]}</b><span class="mut">${own?`<bdi>${num(x.q,0)}</bdi> ${t('sh')}`:`<bdi>${id}</bdi> · ${CTRY[c.c][S.lang]}`}</span></span><span class="${cls(chg(id))}">${line(last(id,30),72,30)}</span><span class="e">${own?`<b>${M(v)}</b>${pc((v/x.cost-1)*100)}`:`<b>${cash(now(id),CTRY[c.c][2])}</b>${pc(chg(id))}`}</span></button>`};
+let filt='',query='';
+const V={
+home(){
+  const v=worth(),g=v-START,ids=Object.keys(S.h).sort((a,b)=>S.h[b].q*egp(b)-S.h[a].q*egp(a));
+  const steps=[['s1',S.les.includes(0),'#learn'],['s2',S.o.length>0,'#market'],['s3',S.day>0,'day'],['s4',ids.length>=3,'#market']];
+  const parts=[[t('cash'),S.cash/v],...ids.map(i=>[by[i].n[S.lang],S.h[i].q*egp(i)/v])];
+  return`<div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:500">${t('total')}</h1><div class="big">${M(v,0)}</div>
+  <div class="row"><span>${t('gain')}: <b><bdi dir="ltr">${g>0?'+':''}${num(g/START*100)}%</bdi></b></span><span>${t('cash')}: <b>${M(S.cash)}</b></span><span>${t('day')}: <b>${S.day}</b></span></div>
+  ${S.hist.length>2?line(S.hist,600,110,3,'#10141818'):''}
+  <div class="act"><button class="b p" data-day="1">${t('next')}</button><button class="b" data-day="5">${t('week')}</button></div><p style="font-size:14px;margin-top:10px">${t('nexth')}</p></div></div>
+  <div class="w cols"><section><h2>${t('hold')}</h2>${ids.length?ids.map(i=>row(i,1)).join(''):`<p style="margin-block:10px 16px">${t('none')}</p><a class="b p" style="display:inline-grid;place-items:center;text-decoration:none" href="#market">${t('browse')}</a>`}
+  ${ids.some(i=>S.h[i].q*egp(i)/v>.5)?`<p class="warn">${t('conc')}</p>`:''}</section>
+  <div>${steps.every(s=>s[1])?'':`<section><h2>${t('first')}</h2>${steps.map(s=>`<button class="step ${s[1]?'ok':''}" data-go="${s[2]}"><i></i><span>${t(s[0])}${s[1]?' · '+t('done'):''}</span></button>`).join('')}</section>`}
+  ${ids.length?`<section><h2 style="margin-bottom:12px">${t('split')}</h2>${parts.map(p=>`<div style="display:flex;justify-content:space-between;gap:12px"><span>${p[0]}</span><bdi>${num(p[1]*100,1)}%</bdi></div><div class="bar"><i style="width:${p[1]*100}%"></i></div>`).join('')}</section>`:''}</div></div>`},
+market(){return`<div class="w"><section><h1 style="font-size:32px;line-height:1.3;margin-bottom:14px">${t('market')}</h1><input class="fld" id="q" type="search" aria-label="${t('search')}" placeholder="${t('search')}" autocomplete="off"><div class="chips">${['','EG','SA','AE'].map(c=>`<button data-f="${c}" aria-pressed="${filt===c}">${c?CTRY[c][S.lang]:t('all')}</button>`).join('')}</div><div id="list"></div></section></div>`},
+learn(){return`<div class="w"><section><h1 style="font-size:32px;line-height:1.3;margin-bottom:10px">${t('learn')}</h1>${LES.map((l,i)=>`<details ${i===(LES.findIndex((_,j)=>!S.les.includes(j)))?'open':''}><summary>${l[0][S.lang]}${S.les.includes(i)?`<span class="mut">${t('done')}</span>`:''}</summary><p>${l[1][S.lang]}</p><h3>${l[2][S.lang]}</h3><div class="ans">${(i%2?[1,0]:[0,1]).map(a=>`<button class="b" data-les="${i}" data-a="${a}">${l[3][a][S.lang]}</button>`).join('')}</div></details>`).join('')}</section></div>`},
+orders(){return`<div class="w"><section><h1 style="font-size:32px;line-height:1.3;margin-bottom:10px">${t('orders')}</h1>${S.o.length?S.o.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${t(o.side)} · ${by[o.id].n[S.lang]}</b><span class="mut"><bdi>${num(o.q,0)}</bdi> × ${cash(o.p,CTRY[by[o.id].c][2])} · ${t('day')} ${o.day}</span></span><b class="e">${M(o.tot)}</b></div>`).join(''):`<p>${t('noord')}</p>`}<p class="mut" style="margin-block:28px 10px">${t('saved')}</p><button class="b" id="reset">${t('reset')}</button></section></div>`}};
+const view=()=>V[location.hash.slice(1)]?location.hash.slice(1):'home';
+function list(){const s=query.trim().toLowerCase(),a=CO.filter(c=>(!filt||c.c===filt)&&(!s||(c.id+' '+c.n.join(' ')).toLowerCase().includes(s)));$('list').innerHTML=a.map(c=>row(c.id)).join('')||`<p>${t('nores')}</p>`}
+function render(){
+  document.documentElement.lang=S.lang?'en':'ar';document.documentElement.dir=S.lang?'ltr':'rtl';
+  $('brand').textContent=t('brand');$('notet').textContent=t('note');$('lang').textContent=S.lang?'العربية':'English';
+  $('cur').ariaLabel=t('curl');$('cur').innerHTML=Object.keys(FX).map(c=>`<option value="${c}" ${c===S.cur?'selected':''}>${c}</option>`).join('');
+  const v=view();$('nav').innerHTML=Object.keys(V).map(k=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${t(k)}</a>`).join('');
+  $('app').innerHTML=V[v]();if(v==='market'){$('q').value=query;list()}
+}
+let tm;const toast=m=>{$('toast').textContent=m;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2600)};
+let D={id:'',side:'buy'};
+function sheet(id,side='buy'){D={id,side};const c=by[id],x=S.h[id],cu=CTRY[c.c][2];
+  $('dlg').innerHTML=`<div class="d"><div class="top"><div><h2>${c.n[S.lang]}</h2><span class="mut"><bdi>${id}</bdi> · ${CTRY[c.c][S.lang]}</span></div><button class="b" data-x>${t('close')}</button></div>
+  <p style="margin-block:10px">${c.d[S.lang]}</p><div style="font-size:30px;font-weight:700;line-height:1.3">${cash(now(id),cu)}</div>${pc(chg(id))}
+  <div class="${cls(now(id)-price(id,S.day-59))}">${line(last(id,60),500,150,2.5)}</div><p class="mut">${t('chart')}</p>
+  ${x?`<dl><dt>${t('own')}</dt><dd><bdi>${num(x.q,0)}</bdi> ${t('sh')}</dd><dt>${t('avg')}</dt><dd>${M(x.cost/x.q)}</dd></dl>`:''}
+  <div class="chips"><button data-side="buy" aria-pressed="${side==='buy'}">${t('buy')}</button><button data-side="sell" aria-pressed="${side==='sell'}" ${x?'':'disabled style="opacity:.4"'}>${t('sell')}</button></div>
+  <label for="n">${t('qty')}</label><div class="q"><button class="b" data-n="-1" aria-label="-1">−</button><input class="fld" id="n" inputmode="numeric" value="${side==='sell'?x.q:10}"><button class="b" data-n="1" aria-label="+1">+</button></div><div id="sum" aria-live="polite"></div></div>`;
+  sum();if(!$('dlg').open)$('dlg').showModal()}
+const qn=()=>{const s=$('n').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();return/^\d+$/.test(s)?+s:NaN};
+function sum(){const q=qn(),er=check(D.id,q,D.side),k=er==='bad'?null:quote(D.id,q,D.side);
+  $('sum').innerHTML=(k?`<dl><dt>${t('sub')}</dt><dd>${M(k.sub)}</dd><dt>${t('fee')}</dt><dd>${M(k.fee)}</dd><dt>${t(D.side==='buy'?'tot':'get')}</dt><dd>${M(k.tot)}</dd>${er?'':`<dt>${t('left')}</dt><dd>${M(S.cash+(D.side==='buy'?-k.tot:k.tot))}</dd>`}</dl>`:'')+(er?`<p class="dn" style="margin-block:12px">${t(er)}</p>`:'')+`<button class="b p" id="go" ${er?'disabled':''}>${t(D.side)}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.co)sheet(d.co);else if(d.day)advance(+d.day);else if(d.go)d.go==='day'?advance(1):location.hash=d.go;
+  else if('f'in d){filt=d.f;render()}else if('x'in d)$('dlg').close();else if(d.side)sheet(D.id,d.side);
+  else if(d.n){$('n').value=Math.max(1,(qn()||0)+ +d.n);sum()}
+  else if(d.les){if(d.a==='0'){if(!S.les.includes(+d.les))S.les.push(+d.les);save();toast(t('right'));render()}else toast(t('wrong'))}
+  else if(b.id==='go'){if(!trade(D.id,qn(),D.side)){$('dlg').close();toast(t(D.side==='buy'?'bought':'sold'));render()}}
+  else if(b.id==='lang'){S.lang=1-S.lang;save();render()}
+  else if(b.id==='reset'){if(b.dataset.sure){const{lang,cur}=S;S={...fresh(),lang,cur};save();location.hash='home';render()}else{b.dataset.sure=1;b.textContent=t('reset2')}}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;list()}if(e.target.id==='n')sum()});
+$('cur').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+const boot=d=>{if(d?.S)S=Object.assign(fresh(),d.S);render()};
+hot?.ready?hot.ready(boot):boot();
+}
+</script>
+</body>
+</html>
