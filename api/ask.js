@@ -77,7 +77,13 @@ export default async function handler(req, res) {
       body: JSON.stringify({ model: 'anthropic/claude-haiku-5.5', max_tokens: 1500, output_config: { effort: 'low' }, system: SYSTEM, messages }),
       signal: AbortSignal.timeout(22000)
     });
-    if (!r.ok) { ok = { t: Date.now(), v: false }; console.error('AI error', r.status, (await r.text()).slice(0, 400)); return res.status(502).json({ error: 'ai' }); }
+    if (!r.ok) {
+      ok = { t: Date.now(), v: false };
+      const raw = await r.text();
+      console.error('AI error', r.status, raw.slice(0, 400));
+      let why = ''; try { why = String(JSON.parse(raw).error?.type || '').replace(/[^\w-]/g, '').slice(0, 60); } catch (e) {}
+      return res.status(502).json({ error: 'ai', status: r.status, why });
+    }
     const j = await r.json();
     let text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim(), go = '';
     text = text.replace(/\n?\s*PAGE:\s*(\w+)\s*$/i, (_, g) => { go = GOES.includes(g.toLowerCase()) ? g.toLowerCase() : ''; return ''; }).trim();
