@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أول سهم</title>
-<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. White with a yellow panel. Also called a stock market simulator or paper trading app.">
+<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. White with a blue panel. Also called a stock market simulator or paper trading app.">
 <meta name="description" content="اتعلم الاستثمار بفلوس افتراضية، وارجع بالزمن وشوف فلوسك كانت هتبقى كام.">
 <meta property="og:title" content="أول سهم: اتعلم الاستثمار من غير ما تخاطر">
 <meta property="og:description" content="ارجع بالزمن لسنة 2015 وشوف 50 ألف جنيه كانت هتبقى كام في الأسهم والدهب والدولار.">
 <meta property="og:image" content="https://mohanadmetawea5-creator.github.io/awwal-sahm/icon-512.png">
-<meta name="theme-color" content="#ffd84a">
+<meta name="theme-color" content="#1447d4">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f4f5f6);--mut:light-dark(#56606b,#a5afb9);--line:light-dark(#e3e6e9,#2b333b);--soft:light-dark(#f3f4f5,#1a2027);--slab:#ffd84a;--up:light-dark(#0b7a43,#4fd08c);--dn:light-dark(#c0281c,#ff8a7d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f4f5f6);--mut:light-dark(#56606b,#a5afb9);--line:light-dark(#e3e6e9,#2b333b);--soft:light-dark(#f3f4f5,#1a2027);--slab:#1447d4;--up:light-dark(#0b7a43,#4fd08c);--dn:light-dark(#c0281c,#ff8a7d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
@@ -42,9 +42,9 @@ main{padding-bottom:100px;min-height:75vh}
 <header><div class="w"><strong id="brand"></strong><select id="cur"></select><button id="lang"></button></div></header>
 <div id="note"><div class="w" id="notet"></div></div>
 <style>
-.slab{background:var(--slab);color:#101418;padding-block:28px 22px}
+.slab{background:var(--slab);color:#fff;padding-block:28px 22px}
 .slab .big{font-size:clamp(38px,9vw,68px);font-weight:700;line-height:1.15}
-.slab .b{border-color:#101418}.slab .p{background:#101418;color:#fff}
+.slab .b{border-color:#fff}.slab .p{background:#fff;color:#1447d4}.slab :focus-visible,.res :focus-visible{outline-color:#fff}
 .slab .row{display:flex;flex-wrap:wrap;gap:10px 28px;margin-block:8px 18px}
 .slab svg{display:block;width:100%;height:110px;margin-bottom:14px}
 .act{display:flex;flex-wrap:wrap;gap:10px}
@@ -74,8 +74,8 @@ dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:14px 0}dd{mar
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.cmp .bar{grid-column:1/-1}.cmp>bdi{text-align:end}.cmp .me{font-weight:700}.cmp .me+bdi{font-weight:700}.cmp .y i{background:var(--slab)}
 .yr{font-size:clamp(38px,9vw,68px);font-weight:700;line-height:1.1}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-block:14px}.f label{display:grid;gap:4px;font-size:15px}.f select{width:100%;min-height:50px}
 .ask{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.ask div{display:flex;gap:6px}.ask button{min-width:52px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none}.ask [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-textarea.fld{width:100%;min-height:90px;font:inherit;color:inherit}.res{padding:18px;border-radius:12px;background:var(--slab);color:#101418;margin-top:18px}.res .up,.res .dn{color:inherit}.res dl{margin-bottom:0}
-a.b{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.p{color:var(--bg)}.slab a.p{color:#fff}
+textarea.fld{width:100%;min-height:90px;font:inherit;color:inherit}.res{padding:18px;border-radius:12px;background:var(--slab);color:#fff;margin-top:18px}.res .up,.res .dn{color:inherit}.res dl{margin-bottom:0}
+a.b{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.p{color:var(--bg)}.slab a.p{color:#1447d4}
 @media(max-width:600px){nav a{font-size:13px}}
 .d .p{width:100%}#toast{position:fixed;inset:auto 16px 84px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;z-index:9}#toast:empty{display:none}
 </style>
@@ -214,7 +214,7 @@ home(){
   const parts=[[t('cash'),S.cash/v],...ids.map(i=>[by[i].n[S.lang],S.h[i].q*egp(i)/v])];
   return`<div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:500">${t('total')}</h1><div class="big">${M(v,0)}</div>
   <div class="row"><span>${t('gain')}: <b><bdi dir="ltr">${g>0?'+':''}${num(Math.abs(g/START*100)<.005?0:g/START*100)}%</bdi></b></span><span>${t('cash')}: <b>${M(S.cash)}</b></span><span>${t('day')}: <b>${S.day}</b></span></div>
-  ${S.hist.length>2?line(S.hist,600,110,3,'#10141818'):''}
+  ${S.hist.length>2?line(S.hist,600,110,3,'#ffffff26'):''}
   <div class="act"><button class="b p" data-day="1">${t('next')}</button><button class="b" data-day="5">${t('week')}</button></div><p style="font-size:14px;margin-top:10px">${t('nexth')}</p></div></div>
   <div class="w cols"><section><h2>${t('hold')}</h2>${ids.length?ids.map(i=>row(i,1)).join(''):`<p style="margin-block:10px 16px">${t('none')}</p><a class="b p" style="display:inline-grid;place-items:center;text-decoration:none" href="#market">${t('browse')}</a>`}
   ${S.o.length?`<button class="go" data-go="#orders"><b>${t('orders')}</b><i></i></button>`:''}${ids.some(i=>S.h[i].q*egp(i)/v>.5)?`<p class="warn">${t('conc')}</p>`:''}</section>
@@ -225,7 +225,7 @@ time(){const m=TM(),k=cpi(m.start,m.y);
   if(!m.on)return`<div class="slab"><div class="w">${H1(L('لو رجع بيك الزمن، كنت هتحط فلوسك فين؟','If you could go back, where would you put your money?'))}<p style="max-width:60ch;margin-bottom:16px">${L('اختار سنة ومبلغ، ووزّع فلوسك. بعدها عيش سنة بسنة وشوف اللي حصل فعلًا في مصر.','Pick a year and an amount, then split your money. Live through it year by year and see what really happened in Egypt.')}</p></div></div>
   <div class="w"><div class="f"><label for="tmy">${L('ابدأ من آخر سنة','Start from the end of')}<select class="fld" id="tmy">${[2015,2016,2017,2018,2019,2020,2021,2022,2023].map(y=>`<option ${y===m.start?'selected':''}>${y}</option>`).join('')}</select></label><label for="tma">${L('المبلغ بالجنيه','Amount in pounds')}<input class="fld" id="tma" inputmode="numeric" value="${m.amt}"></label></div><h2 style="margin-top:20px">${L('وزّع فلوسك','Split your money')}</h2>${mixUI(m)}<button class="b p" id="tmgo" style="width:100%;margin-top:18px" ${m.mix.reduce((a,b)=>a+b)===100?'':'disabled'}>${L('ارجع بالزمن','Go back in time')}</button>${src()}</div>`;
   const end=m.y===YN,real=m.v/k,g=(m.v/m.amt-1)*100,rg=(real/m.amt-1)*100;
-  const top=`<div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:500">${end?L(`وصلت لآخر ${YN}`,`You reached the end of ${YN}`):L('إحنا في آخر سنة','It is the end of')}</h1><div class="yr">${end?E0(m.v):m.y}</div><div class="row">${end?'':`<span>${L('معاك','You have')}: <b>${E0(m.v)}</b></span>`}<span>${L('بدأت بـ','You started with')}: <b>${E0(m.amt)}</b></span><span>${L('على الورق','On paper')}: <b>${sg(g)}</b></span><span>${L('بعد الغلا','After rising prices')}: <b>${sg(rg)}</b></span></div>${m.log.length>2?line(m.log,600,110,3,'#10141818'):''}`;
+  const top=`<div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:500">${end?L(`وصلت لآخر ${YN}`,`You reached the end of ${YN}`):L('إحنا في آخر سنة','It is the end of')}</h1><div class="yr">${end?E0(m.v):m.y}</div><div class="row">${end?'':`<span>${L('معاك','You have')}: <b>${E0(m.v)}</b></span>`}<span>${L('بدأت بـ','You started with')}: <b>${E0(m.amt)}</b></span><span>${L('على الورق','On paper')}: <b>${sg(g)}</b></span><span>${L('بعد الغلا','After rising prices')}: <b>${sg(rg)}</b></span></div>${m.log.length>2?line(m.log,600,110,3,'#ffffff26'):''}`;
   if(!end)return top+`<p style="margin-bottom:14px;max-width:60ch">${m.y===m.start?L('لسه البداية. اللي جاي مجهول، زي ما كان وقتها.','This is the start. What comes next is unknown, just as it was then.'):EV[m.y][S.lang]}</p><div class="act"><button class="b p" id="tmn" ${m.mix.reduce((a,b)=>a+b)===100?'':'disabled'}>${L(`عيش سنة ${m.y+1}`,`Live through ${m.y+1}`)}</button><button class="b" id="tmx">${L('ابدأ من جديد','Start over')}</button></div></div></div><div class="w"><section><h2>${L('عايز تغير التوزيع؟','Want to change your split?')}</h2><p class="mut">${L('التوزيع ده هيتطبق على فلوسك كلها في السنة الجاية.','This split applies to all your money for the coming year.')}</p>${mixUI(m)}</section></div>`;
   const rows=[[L('اختياراتك','Your choices'),m.v,1],...AS.map(a=>[L('كله في ','All in ')+a[1][S.lang],m.amt*grow(a[0],m.start,YN)])].sort((a,b)=>b[1]-a[1]);
   const msg=L(`رجعت بالزمن لآخر ${m.start} ومعايا ${num(m.amt,0)} جنيه، ووصلت لآخر 2025 ومعايا ${num(m.v,0)} جنيه. بس بعد الغلا قيمتهم بقت ${num(real,0)} جنيه بفلوس زمان. تقدر تعمل أحسن مني؟\n${LINK}#time`,`I went back to the end of ${m.start} with EGP ${num(m.amt,0)} and reached the end of 2025 with EGP ${num(m.v,0)}. After rising prices that is worth EGP ${num(real,0)} in old money. Can you do better?\n${LINK}#time`);
