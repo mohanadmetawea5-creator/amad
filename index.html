@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أمد AMAD</title>
-<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. Deep navy with a 3D brushed-metal card, moving silver lines and a silver logo. Also called a stock market simulator or paper trading app.">
+<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. Deep navy with a 3D silver obelisk sundial drawn in fine dots, a brushed-metal card and a silver logo. Also called a stock market simulator or paper trading app.">
 <meta name="description" content="اتعلم الاستثمار بفلوس افتراضية، وارجع بالزمن وشوف فلوسك كانت هتبقى كام.">
 <meta property="og:title" content="أمد AMAD | استثمر على مهلك">
 <meta property="og:description" content="ارجع بالزمن لسنة 2015 وشوف 50 ألف جنيه كانت هتبقى كام في الأسهم والدهب والدولار.">
 <meta property="og:image" content="https://mohanadmetawea5-creator.github.io/amad/og.jpg">
 <meta name="theme-color" content="#061021">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;700&family=Amiri:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#061021;--ink:#f1f4f9;--mut:#a9b6c9;--line:#ffffff1c;--soft:#ffffff12;--panel:#0b1a33;--up:#63d6a4;--dn:#ff9c91;--slab:#8db4ea;--silver:linear-gradient(100deg,#fff,#c3cddb 48%,#f4f7fb 66%,#b7c2d2);--metal:linear-gradient(112deg,#081630 0%,#102848 26%,#1d3c68 40%,#41699d 49%,#1c3a65 58%,#0f2546 74%,#081630 100%)}
 *{box-sizing:border-box;min-width:0}
@@ -115,6 +115,21 @@ main{padding-bottom:30px}footer{border-top:1px solid var(--line);color:var(--mut
 @media(min-width:900px){nav{position:static;background:none;border:0;margin-inline-end:auto;padding:0}nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding-inline:15px;font-size:15px;border-radius:24px}nav svg{width:18px;height:18px}nav a[aria-current]{background:#ffffff14}header strong{margin-inline-end:26px}footer{padding-bottom:36px}}
 @media(max-width:430px){.li{grid-template-columns:38px minmax(0,1fr) 44px auto;gap:10px}.li svg{width:44px}.md{width:38px;height:38px}.slab .row>span{padding-inline-end:9px;margin-inline-end:9px;font-size:12.5px}.slab .row b{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.slab>.w{transform:none}}
+/* Home: obelisk sundial with the words set around it */
+.slab h1[style*="17px"]{font-family:inherit}h1:not([style*="17px"]),h2,.lead,.say{font-family:Amiri,"Times New Roman",serif;font-weight:400}h2{font-size:30px;line-height:1.35}#dlg h2{font-size:28px}
+body[data-v=home] #sky{display:none}
+.hero{position:relative;height:clamp(350px,40vw,500px);max-width:1240px;margin:auto;overflow:hidden}
+#scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%}#scene{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
+.hero .lead{position:absolute;inset:38% 16px auto;display:flex;justify-content:space-between;padding:0;font-size:clamp(42px,10vw,132px);font-weight:400;line-height:1.1;pointer-events:none}
+.hero .lead span{padding-block:.2em .3em;margin-block:-.2em -.3em;background:none;color:#f4f7fb}
+.cal{position:absolute;color:var(--mut);font-size:13px;line-height:1.5;text-decoration:none;padding:6px 0;background:var(--bg);z-index:1}.cal b{display:block;color:var(--ink);font-weight:400;font-size:15px}
+.cal::after{content:"";position:absolute;top:18px;inset-inline-end:calc(100% + 10px);width:clamp(26px,9vw,150px);border-top:1px solid #ffffff59}
+.cal.hi{top:5%;inset-inline-start:16px}.cal.hi::after{inset-inline:calc(100% + 10px) auto}.cal.lo{bottom:2%;inset-inline-end:16px}
+.cal:hover b{text-decoration:underline;text-underline-offset:4px}
+.cols section,#list{background:none;border:0;border-top:1px solid #ffffff38;border-radius:0;box-shadow:none;padding:18px 0 14px}.cols{gap:26px 56px;padding-top:14px}
+.step.ok i{box-shadow:inset 0 0 0 4px var(--bg)}
+.say{font-size:clamp(30px,5.6vw,66px);line-height:1.55;max-width:19em;margin:clamp(50px,9vw,120px) 0 clamp(40px,7vw,90px)}
+@media(max-width:600px){.hero .lead{inset-block-start:41%}html[lang=en] .hero .lead{inset-block-start:34%}html[lang=en] .hero .lead span{width:min-content;text-align:end}html[lang=en] .hero .lead span:first-child{text-align:start}.cal::after{width:34px}}
 </style>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main id="app"></main>
@@ -251,14 +266,14 @@ home(){
   const v=worth(),g=v-START,ids=Object.keys(S.h).sort((a,b)=>S.h[b].q*egp(b)-S.h[a].q*egp(a));
   const steps=[['s1',S.les.includes(0),'#learn'],['s2',S.o.length>0,'#market'],['s3',S.day>0,'day'],['s5',!!S.tmDone,'#time'],['s4',ids.length>=3,'#market']];
   const parts=[[t('cash'),S.cash/v],...ids.map(i=>[by[i].n[S.lang],S.h[i].q*egp(i)/v])];
-  return`<div class="w"><p class="lead"><span>${t('tag')}</span></p></div><div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:400">${t('total')}</h1><div class="big">${M(v,0)}</div>
+  return`<div class="hero"><div id="scene"></div><p class="lead" aria-label="${t('tag')}"><span aria-hidden="true">${L('استثمر','Invest')}</span><span aria-hidden="true">${L('على مهلك','with time')}</span></p><a class="cal hi" href="#time">${L('آخر 2025','End of 2025')}<b>${L('الدولار بـ 47.71 جنيه','$1 = 47.71 EGP')}</b></a><a class="cal lo" href="#time">${L('آخر 2015','End of 2015')}<b>${L('الدولار بـ 7.83 جنيه','$1 = 7.83 EGP')}</b></a></div><div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:400">${t('total')}</h1><div class="big">${M(v,0)}</div>
   <div class="row"><span>${t('gain')} <b><bdi dir="ltr">${g>0?'+':''}${num(Math.abs(g/START*100)<.005?0:g/START*100)}%</bdi></b></span><span>${t('cash')} <b>${M(S.cash,0)}</b></span><span>${t('day')} <b>${S.day}</b></span></div>
   ${S.hist.length>2?line(S.hist,600,110,3,'#ffffff26'):''}
   <div class="act"><button class="b p" data-day="1">${t('next')}</button><button class="b" data-day="5">${t('week')}</button></div><p style="font-size:14px;margin-top:10px">${t('nexth')}</p></div></div>
   <div class="w cols"><section><h2>${t('hold')}</h2>${ids.length?ids.map(i=>row(i,1)).join(''):`<p style="margin-block:10px 16px">${t('none')}</p><a class="b p" style="display:inline-grid;place-items:center;text-decoration:none" href="#market">${t('browse')}</a>`}
   ${S.o.length?`<button class="go" data-go="#orders"><b>${t('orders')}</b><i></i></button>`:''}${ids.some(i=>S.h[i].q*egp(i)/v>.5)?`<p class="warn">${t('conc')}</p>`:''}</section>
   <div><section><h2>${L('جديد','New')}</h2>${[['#time',L('آلة الزمن','Time machine'),L('عيش من 2015 لـ 2025 وشوف فلوسك كانت هتبقى كام','Live 2015 to 2025 and see what your money would become')],['#tools',L('مكسبك الحقيقي','Your real gain'),L('بعد التضخم وبالدولار','After inflation and in dollars')],['scam',L('العرض ده نصب؟','Is this offer a scam?'),L('9 أسئلة قبل ما تحول فلوس','9 questions before you send money')]].map(x=>`<button class="go" data-go="${x[0]}"><span><b>${x[1]}</b><span class="mut">${x[2]}</span></span><i></i></button>`).join('')}</section>${steps.every(s=>s[1])?'':`<section><h2>${t('first')}</h2>${steps.map(s=>`<button class="step ${s[1]?'ok':''}" data-go="${s[2]}"><i></i><span>${t(s[0])}${s[1]?' · '+t('done'):''}</span></button>`).join('')}</section>`}
-  ${ids.length?`<section><h2 style="margin-bottom:12px">${t('split')}</h2>${parts.map(p=>`<div style="display:flex;justify-content:space-between;gap:12px"><span>${p[0]}</span><bdi>${num(p[1]*100,1)}%</bdi></div><div class="bar"><i style="width:${p[1]*100}%"></i></div>`).join('')}</section>`:''}</div></div>`},
+  ${ids.length?`<section><h2 style="margin-bottom:12px">${t('split')}</h2>${parts.map(p=>`<div style="display:flex;justify-content:space-between;gap:12px"><span>${p[0]}</span><bdi>${num(p[1]*100,1)}%</bdi></div><div class="bar"><i style="width:${p[1]*100}%"></i></div>`).join('')}</section>`:''}</div></div><div class="w"><p class="say">${L('فلوسك محتاجة وقت، مش استعجال. اتعلم الأول، وجرّب من غير ما تخسر جنيه، وبعدها قرر على مهلك.','Money needs time, not haste. Learn first, practise without losing a pound, then decide at your own pace.').split(' ').map(x=>`<span>${x}</span>`).join(' ')}</p></div>`},
 market(){return`<div class="w"><section><h1 style="font-size:clamp(34px,6vw,50px);line-height:1.3;margin-bottom:14px">${t('market')}</h1><input class="fld" id="q" type="search" aria-label="${t('search')}" placeholder="${t('search')}" autocomplete="off"><div class="chips">${['','EG','SA','AE'].map(c=>`<button data-f="${c}" aria-pressed="${filt===c}">${c?CTRY[c][S.lang]:t('all')}</button>`).join('')}</div><div id="list"></div></section></div>`},
 time(){const m=TM(),k=cpi(m.start,m.y);
   if(!m.on)return`<div class="slab"><div class="w">${H1(L('لو رجع بيك الزمن، كنت هتحط فلوسك فين؟','If you could go back, where would you put your money?'))}<p style="max-width:60ch;margin-bottom:16px">${L('اختار سنة ومبلغ، ووزّع فلوسك. بعدها عيش سنة بسنة وشوف اللي حصل فعلًا في مصر.','Pick a year and an amount, then split your money. Live through it year by year and see what really happened in Egypt.')}</p></div></div>
@@ -278,6 +293,42 @@ orders(){return`<div class="w"><section><h1 style="font-size:clamp(34px,6vw,50px
 const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,IC={home:ic('M4 7.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7.5 15 4v3.5M15.5 13.5h4.5'),market:ic('M4 19V5M4 19h16M8 15l4-5 3 3 5-7'),time:ic('M12 7v5l3.5 2M4.5 9A8 8 0 1 1 4 12.5M4 5v4h4'),tools:ic('M12 3.5l7 2.7v5.3c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6.200zM9 12l2.200 2.200L15.300 10'),learn:ic('M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13')};
 const view=()=>V[location.hash.slice(1)]?location.hash.slice(1):'home';
 function list(){const s=query.trim().toLowerCase(),a=CO.filter(c=>(!filt||c.c===filt)&&(!s||(c.id+' '+c.n.join(' ')).toLowerCase().includes(s)));$('list').innerHTML=a.map(c=>row(c.id)).join('')||`<p>${t('nores')}</p>`}
+// Obelisk sundial: a lit, shadow-casting model drawn as silver dots (WebGL, no library)
+const OB=(()=>{const cv=document.createElement('canvas'),o={grow:1,mount(){const h=$('scene');if(h&&gl&&cv.parentNode!==h){h.append(cv);kick()}}};cv.setAttribute('aria-hidden','true');
+  const gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl)return o;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<700;
+  // tiers: [bottom y, top y, bottom half width, top half width]
+  const T=[[0,.17,1.02,1.02],[.17,.36,.7,.7],[.36,3.45,.36,.235],[3.45,3.95,.235,0]],P=[],Q=[];let sd=9;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const put=(x,y,z,nx,ny,nz,m)=>P.push(x,y,z,nx,ny,nz,m,R());
+  const F=[[1,0],[0,1],[-1,0],[0,-1]];
+  T.forEach(([a,b,h0,h1],k)=>{const sl=(h0-h1)/(b-a),len=Math.hypot(1,sl);
+    F.forEach(([fx,fz])=>{const n=Math.round((b-a)*(h0+h1)*(small?5800:12500)*(k===3?1.7:1));
+      for(let i=0;i<n;i++){let v=R();if(k===3)v=1-Math.sqrt(1-v);const y=a+(b-a)*v,h=h0+(h1-h0)*v,u=(R()*2-1);let m=1;
+        if(k===2){const e=Math.abs(u);if(e>.84)m=1.35;else if(e>.78)m=.25;const q=v*11;if(e<.7&&q>.6&&Math.abs(q-Math.round(q))<.055)m=.12;const g=.62*Math.sin(v*9.5)*(1-v*.3)*.6;if(Math.abs(u-g)<.055)m=1.7}
+        put(fx*h-fz*u*h,y,fz*h+fx*u*h,fx/len,sl/len,fz/len,m)}
+      const p=(s,hh,y)=>[fx*hh-fz*s*hh,y,fz*hh+fx*s*hh];Q.push(...p(-1,h0,a),...p(1,h0,a),...p(1,h1,b),...p(-1,h0,a),...p(1,h1,b),...p(-1,h1,b))});
+    if(k<2){const nx=T[k+1][2];for(let i=0;i<(small?3600:5600);i++){const x=(R()*2-1)*h0,z=(R()*2-1)*h0;if(Math.max(Math.abs(x),Math.abs(z))>nx)put(x,b,z,0,1,0,1)}Q.push(-h0,b,-h0,h0,b,-h0,h0,b,h0,-h0,b,-h0,h0,b,h0,-h0,b,h0)}});
+  for(let i=0,n=small?27000:62000;i<n;i++){const q=Math.sqrt(R())*4.5,a=R()*6.2832,x=Math.cos(a)*q,z=Math.sin(a)*q;let m=.62;const hr=a/6.2832*24,dh=Math.abs(hr-Math.round(hr))*6.2832/24*q;
+    if(Math.abs(q-3.3)<.02||Math.abs(q-3.85)<.02)m=2.4;else if(q>3.3&&q<3.85&&dh<.03)m=2.4;else if(q>1.5&&q<3.3&&dh<.012&&Math.round(hr)%2===0)m=1.5;else if(q>3.95)m=.62*Math.max(0,1-(q-3.95)/.55);put(x,0,z,0,1,0,m)}
+  const vs='attribute vec3 p,n;attribute vec2 k;uniform mat4 M;uniform vec3 L,E;uniform float S,G;varying float c;float hw(float y){return y<.17?1.02:y<.36?.7:y<3.45?mix(.36,.235,(y-.36)/3.09):y<3.95?mix(.235,0.,(y-3.45)/.5):-1.;}void main(){float sh=0.;for(int i=1;i<44;i++){vec3 q=p+n*.02+L*float(i)*.13;if(q.y>3.95||sh>.5)break;if(q.y<3.95*G&&max(abs(q.x),abs(q.z))<hw(q.y))sh=1.;}float d=max(dot(n,L),0.);float I=(.07+1.25*d*(1.-sh*.95))*k.x;if(n.y>.99&&p.y<.01)I=(.02+.95*(1.-sh))*k.x*smoothstep(4.6,2.2,length(p.xz))+(k.x>1.4?.25*(1.-sh*.7):0.);gl_Position=M*vec4(p,1.);gl_Position.z-=.004*gl_Position.w;c=clamp(I,0.,1.);if(k.y>I||p.y>4.*G||dot(n,E-p)<0.)gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=S*(.72+.5*c)*10./gl_Position.w;}',
+   fs='precision mediump float;varying float c;void main(){vec2 q=gl_PointCoord-.5;float a=smoothstep(.5,.3,length(q));vec3 col=mix(vec3(.40,.56,.80),vec3(.97,.98,1.),c);gl_FragColor=vec4(col*a,a);}',
+   vq='attribute vec3 p;uniform mat4 M;uniform float G;void main(){gl_Position=M*vec4(p.x,min(p.y,4.*G),p.z,1.);}',fq='precision mediump float;void main(){gl_FragColor=vec4(0.);}';
+  const pr=(v,f)=>{const g=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,x])=>{const h=gl.createShader(t);gl.shaderSource(h,x);gl.compileShader(h);gl.attachShader(g,h)});gl.linkProgram(g);return gl.getProgramParameter(g,gl.LINK_STATUS)?g:null},A=pr(vs,fs),B=pr(vq,fq);if(!A||!B)return o;
+  const bf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return b},bp=bf(P),bq=bf(Q),np=P.length/8,nq=Q.length/3,U=(g,n)=>gl.getUniformLocation(g,n),at=(g,n,z,st,of)=>{const l=gl.getAttribLocation(g,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,st,of)};
+  let on=false,vis=true,mx=0,W=0,H=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/innerWidth*2-1},{passive:true});let cx=0;
+  const nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  function draw(ms){const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(!w)return;if(W!==w*dp|0||H!==h*dp|0){W=cv.width=w*dp|0;H=cv.height=h*dp|0}
+    cx+=(mx-cx)*.05;const sc=Math.min(1,scrollY/700),an=.62+cx*.22+sc*.5,ph=ms/9000+sc*2.2+.75,e=[Math.sin(an)*11,3.7-sc*1.4,Math.cos(an)*11],f=nrm([-e[0],1.78-e[1],-e[2]]),rt=nrm(crs(f,[0,1,0])),up=crs(rt,f);
+    const fl=4.05*Math.min(1,(w/h)*.98),as=w/h,n=.1,z=40,V=[rt[0],up[0],-f[0],0,rt[1],up[1],-f[1],0,rt[2],up[2],-f[2],0,-dt(rt,e),-dt(up,e),dt(f,e),1],pj=[fl/as,0,0,0,0,fl,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0],M=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)M[i*4+j]=pj[j]*V[i*4]+pj[4+j]*V[i*4+1]+pj[8+j]*V[i*4+2]+pj[12+j]*V[i*4+3];
+    const sx=1.05*Math.sin(ph),bk=[Math.sin(an),0,Math.cos(an)],Ld=nrm([rt[0]*sx+bk[0]*.3,.62,rt[2]*sx+bk[2]*.3]);
+    gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+    gl.useProgram(B);gl.bindBuffer(gl.ARRAY_BUFFER,bq);at(B,'p',3,0,0);gl.uniformMatrix4fv(U(B,'M'),false,M);gl.uniform1f(U(B,'G'),o.grow);gl.drawArrays(gl.TRIANGLES,0,nq);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.useProgram(A);gl.bindBuffer(gl.ARRAY_BUFFER,bp);at(A,'p',3,32,0);at(A,'n',3,32,12);at(A,'k',2,32,24);
+    gl.uniformMatrix4fv(U(A,'M'),false,M);gl.uniform3fv(U(A,'L'),Ld);gl.uniform3fv(U(A,'E'),e);gl.uniform1f(U(A,'S'),Math.max(1.25,h/330)*dp);gl.uniform1f(U(A,'G'),o.grow);gl.drawArrays(gl.POINTS,0,np);gl.depthMask(true)}
+  let prev=0,slow=0,every=small?2:1,tick=0; // half rate on phones; slows further if frames run late
+  const loop=ms=>{if(!cv.isConnected||!vis){on=false;return}if(prev&&ms-prev<400)slow=slow*.95+(ms-prev)*.05;prev=ms;if(slow>38&&every<4){every++;slow=16}if(!document.hidden&&tick++%every===0)draw(ms);if(!still)requestAnimationFrame(loop);else on=false};
+  function kick(){if(!on){on=true;requestAnimationFrame(loop)}}
+  const seeIO=new IntersectionObserver(x=>{vis=x.at(-1).isIntersecting;if(vis&&cv.isConnected)kick()});seeIO.observe(cv);const obRO=new ResizeObserver(kick);obRO.observe(cv);return o})();
 // Motion (GSAP). The page works the same if the library is missing or reduced motion is on
 const G=window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion:reduce)').matches?window.gsap:null;if(G)G.registerPlugin(ScrollTrigger);
 const pose={rx:9,ry:0,sx:0},setPose=()=>{const r=document.documentElement.style;r.setProperty('--rx',pose.rx.toFixed(2)+'deg');r.setProperty('--ry',pose.ry.toFixed(2)+'deg');r.setProperty('--sx',pose.sx.toFixed(1))};
@@ -287,7 +338,7 @@ function motion(v){if(!G)return;
   G.utils.toArray('.cols section,.pn').forEach(el=>G.from(el,{y:64,rotateX:-16,opacity:.8,transformPerspective:900,transformOrigin:'50% 0%',ease:'none',scrollTrigger:{trigger:el,start:'clamp(top 104%)',end:'clamp(top 74%)',scrub:true}}));
   const el=$('app').querySelector('.big bdi,.yr bdi,.slab .row b bdi'),txt=el?.textContent,m=txt?.match(/[\d,]+/),n=m?+m[0].replace(/,/g,''):null,key=v+S.cur+S.lang;
   if(fresh){
-    G.from('.lead span',{yPercent:70,opacity:0,duration:1.1,ease:'power3.out'});
+    const d=(S.lang?-1:1)*70;G.from('.lead span',{x:i=>i?-d:d,opacity:0,duration:1.5,ease:'power3.out'});G.from('.cal',{opacity:0,duration:1,delay:1.1,stagger:.2});G.fromTo(OB,{grow:0},{grow:1,duration:2.2,ease:'power2.out'});
     if($('app').querySelector('.slab')){G.from('.slab',{y:110,opacity:0,duration:1.2,ease:'power3.out'});G.from(pose,{rx:58,sx:-60,duration:1.5,ease:'power3.out',onUpdate:setPose});G.from('.slab>.w>*',{y:22,opacity:0,duration:.8,stagger:.08,delay:.25,ease:'power2.out'})}
     G.from('.w>section>h1,#list,.chips,.f',{y:26,opacity:0,duration:.8,stagger:.08,ease:'power2.out'})
   }else if(el&&lastN&&lastN.key===key&&n!==null&&lastN.n!==n){const o={n:lastN.n};
@@ -295,13 +346,14 @@ function motion(v){if(!G)return;
     G.fromTo(pose,{sx:pose.sx-55},{sx:pose.sx,duration:1.1,ease:'power2.out',onUpdate:setPose})}
   if(n!==null)lastN={key,n};
   const ch=$('app').querySelector('.slab svg');if(ch)G.fromTo(ch,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:fresh?1.6:.9,delay:fresh?.4:0,ease:'power2.inOut'});
+  if($('app').querySelector('.say'))G.fromTo('.say span',{opacity:.16},{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'.say',start:'clamp(top 88%)',end:'clamp(bottom 62%)',scrub:true}});
   ScrollTrigger.refresh()}
 function render(){
   document.documentElement.lang=S.lang?'en':'ar';document.documentElement.dir=S.lang?'ltr':'rtl';
   $('brand').innerHTML=(S.lang?'<b lang="en">AMAD</b><small lang="ar">أمد</small>':'<b lang="ar">أمد</b><small lang="en">AMAD</small>')+(view()==='home'?'':`<span>${t('tag')}</span>`);document.title=S.lang?'AMAD أمد':'أمد AMAD';$('notet').textContent=t({time:'noteT',tools:'noteL',learn:'noteL'}[view()]||'note');$('lang').textContent=S.lang?'العربية':'English';
   $('cur').ariaLabel=t('curl');$('cur').innerHTML=Object.keys(FX).map(c=>`<option value="${c}" ${c===S.cur?'selected':''}>${c}</option>`).join('');
   const v=view();$('nav').innerHTML=['home','market','time','tools','learn'].map(k=>`<a href="#${k}" ${k===(v==='orders'?'home':v)?'aria-current="page"':''}>${IC[k]}<span>${t(k)}</span></a>`).join('');
-  $('foot').innerHTML=`<b>${S.lang?'AMAD':'أمد'}</b><p>${L('تطبيق تعليمي للتدريب بفلوس افتراضية. أمد مش شركة سمسرة، ومش بيستقبل فلوس، ومش بيقدم نصيحة استثمارية.','An educational app for practising with virtual money. AMAD is not a broker, takes no money and gives no investment advice.')}</p>`;$('app').innerHTML=V[v]();if(v==='market'){$('q').value=query;list()}if(v==='tools'){gainOut();$('fa').value=fb.a;$('fbb').value=fb.b;$('fsend').href=wa(fbText())}
+  $('foot').innerHTML=`<b>${S.lang?'AMAD':'أمد'}</b><p>${L('تطبيق تعليمي للتدريب بفلوس افتراضية. أمد مش شركة سمسرة، ومش بيستقبل فلوس، ومش بيقدم نصيحة استثمارية.','An educational app for practising with virtual money. AMAD is not a broker, takes no money and gives no investment advice.')}</p>`;$('app').innerHTML=V[v]();document.body.dataset.v=v;OB.mount();if(v==='market'){$('q').value=query;list()}if(v==='tools'){gainOut();$('fa').value=fb.a;$('fbb').value=fb.b;$('fsend').href=wa(fbText())}
   motion(v)
 }
 let tm;const toast=m=>{$('toast').textContent=m;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2600)};
@@ -345,7 +397,7 @@ if(location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigat
   function draw(ms){const T=ms/5200,sc=scrollY*.0016;x.clearRect(0,0,W,Hh);x.lineWidth=1;const hz=Hh*.2,step=Math.max(9,W/90);
     for(let i=0;i<30;i++){const z=1+i*.24,k=1/z;x.beginPath();for(let sx=-step;sx<=W+step;sx+=step){const wx=(sx-W/2-px*30*k)*z/420,h=Math.sin(wx*1.15+T+z*.8)*.6+Math.sin(wx*.42-T*.7+z*1.7+sc*3)*.9,y=hz+(410-h*92)*k;sx<0?x.moveTo(sx,y):x.lineTo(sx,y)}
       x.strokeStyle=`rgba(168,196,235,${(.36*k**.7*Math.min(1,(30-i)/8)).toFixed(3)})`;x.stroke()}}
-  const loop=ms=>{if(!document.hidden&&scrollY<Hh&&ms-last>32){last=ms;draw(ms)}if(!still.matches)requestAnimationFrame(loop)};
+  const loop=ms=>{if(W&&!document.hidden&&scrollY<Hh&&ms-last>32){last=ms;draw(ms)}if(!still.matches)requestAnimationFrame(loop)};
   const tilt=(ry=0)=>{const q=Math.min(1,scrollY/320),to={rx:9*(1-q),ry,sx:ry*7+q*40};if(G)G.to(pose,{...to,duration:1.1,ease:'power3.out',overwrite:'auto',onUpdate:setPose});else{Object.assign(pose,to);setPose()}};
   addEventListener('scroll',()=>{if(!still.matches)tilt(px*5)},{passive:true});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still.matches){px=e.clientX/innerWidth*2-1;tilt(px*5)}},{passive:true});
   const skyRO=new ResizeObserver(size);skyRO.observe(c);setPose();requestAnimationFrame(loop)}
