@@ -129,6 +129,9 @@ main{padding-bottom:30px}footer{border-top:1px solid var(--line);color:var(--mut
 .say{font-size:clamp(30px,5.6vw,66px);line-height:1.55;max-width:19em;margin:clamp(50px,9vw,120px) 0 clamp(40px,7vw,90px)}
 @media(max-width:600px){.hero .lead{inset-block-start:41%}html[lang=en] .hero .lead{inset-block-start:34%}html[lang=en] .hero .lead span{width:min-content;text-align:end}html[lang=en] .hero .lead span:first-child{text-align:start}.cal::after{width:34px}}
 .hero h1.lead{margin:0}
+/* Name: English above Arabic, same width */
+header strong#brand{display:flex;align-items:center;gap:16px}#brand i{font-style:normal;display:grid;justify-items:center;line-height:1}#brand small,html[lang=en] header #brand small{display:block;font-size:21px;font-weight:600;letter-spacing:.05em;margin-inline-end:-.05em;line-height:1.1;background:var(--silver);-webkit-background-clip:text;background-clip:text;color:transparent}#brand b{font-size:41px;line-height:1.2;padding:8px 3px 2px;margin:0 0 -5px}header .w{min-height:92px!important}#brand span{display:none}
+@media(min-width:1040px){#brand span{display:block;border-inline-start:1px solid #ffffff40;padding-inline-start:16px;font-size:14px}}
 @media(max-width:760px){.hero.home{height:410px}.hero.home #scene{bottom:58px;height:auto}.hero.home .cal.lo{bottom:0}}
 @media(max-width:389px){html[lang=en] header small{display:none}}
 .hero.wide .lead{inset-block-start:34%}
@@ -420,7 +423,7 @@ function motion(v){if(!G)return;
   ScrollTrigger.refresh()}
 function render(){
   document.documentElement.lang=S.lang?'en':'ar';document.documentElement.dir=S.lang?'ltr':'rtl';
-  $('brand').innerHTML=(S.lang?'<b lang="en">AMAD</b><small lang="ar">أمد</small>':'<b lang="ar">أمد</b><small lang="en">AMAD</small>')+(view()==='home'?'':`<span>${t('tag')}</span>`);document.title=S.lang?'AMAD أمد':'أمد AMAD';$('notet').textContent=t({time:'noteT',tools:'noteL',learn:'noteL'}[view()]||'note');$('lang').textContent=S.lang?'العربية':'English';
+  $('brand').innerHTML=`<i><small lang="en">AMAD</small><b lang="ar">أمد</b></i>`+(view()==='home'?'':`<span>${t('tag')}</span>`);document.title=S.lang?'AMAD أمد':'أمد AMAD';$('notet').textContent=t({time:'noteT',tools:'noteL',learn:'noteL'}[view()]||'note');$('lang').textContent=S.lang?'العربية':'English';
   $('cur').ariaLabel=t('curl');$('cur').innerHTML=Object.keys(FX).map(c=>`<option value="${c}" ${c===S.cur?'selected':''}>${c}</option>`).join('');
   const v=view();$('nav').innerHTML=['home','market','time','tools','learn'].map(k=>`<a href="#${k}" ${k===(v==='orders'?'home':v)?'aria-current="page"':''}>${IC[k]}<span>${t(k)}</span></a>`).join('');
   $('foot').innerHTML=`<b>${S.lang?'AMAD':'أمد'}</b><p>${L('تطبيق تعليمي للتدريب بفلوس افتراضية. أمد مش شركة سمسرة، ومش بيستقبل فلوس، ومش بيقدم نصيحة استثمارية.','An educational app for practising with virtual money. AMAD is not a broker, takes no money and gives no investment advice.')}</p>`;$('app').innerHTML=V[v]();document.body.dataset.v=v;askUI();OB.mount(v,{sand:(()=>{const m=TM();return m.on?(YN-m.y)/(YN-2015):(YN-m.start)/(YN-2015)})(),done:S.les.length,sel:filt?['EG','SA','AE'].indexOf(filt):-1});if(v==='market'){$('q').value=query;list()}if(v==='tools'){gainOut();$('fa').value=fb.a;$('fbb').value=fb.b;$('fsend').href=wa(fbText())}
