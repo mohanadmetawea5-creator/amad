@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أول سهم</title>
-<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. White with a blue panel. Also called a stock market simulator or paper trading app.">
+<meta name="claude:search" content="A practice investing app in Arabic and English for beginners in Egypt and Egyptians abroad. People trade shares with virtual money, replay 2015 to 2025 in a time machine of stocks, gold, dollars and cash, work out real gains after inflation, check an offer for scam signs and take short lessons. White with a metallic navy panel. Also called a stock market simulator or paper trading app.">
 <meta name="description" content="اتعلم الاستثمار بفلوس افتراضية، وارجع بالزمن وشوف فلوسك كانت هتبقى كام.">
 <meta property="og:title" content="أول سهم: اتعلم الاستثمار من غير ما تخاطر">
 <meta property="og:description" content="ارجع بالزمن لسنة 2015 وشوف 50 ألف جنيه كانت هتبقى كام في الأسهم والدهب والدولار.">
 <meta property="og:image" content="https://mohanadmetawea5-creator.github.io/awwal-sahm/icon-512.png">
-<meta name="theme-color" content="#1447d4">
+<meta name="theme-color" content="#142e56">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-512.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f4f5f6);--mut:light-dark(#56606b,#a5afb9);--line:light-dark(#e3e6e9,#2b333b);--soft:light-dark(#f3f4f5,#1a2027);--slab:#1447d4;--up:light-dark(#0b7a43,#4fd08c);--dn:light-dark(#c0281c,#ff8a7d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f4f5f6);--mut:light-dark(#56606b,#a5afb9);--line:light-dark(#e3e6e9,#2b333b);--soft:light-dark(#f3f4f5,#1a2027);--slab:light-dark(#3b6fb5,#7ea6dc);--metal:linear-gradient(112deg,#0a1a35 0%,#16325c 24%,#2c5080 40%,#456c9f 49%,#2a4d7d 58%,#142e56 76%,#0a1a35 100%);--up:light-dark(#0b7a43,#4fd08c);--dn:light-dark(#c0281c,#ff8a7d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
@@ -42,9 +42,9 @@ main{padding-bottom:100px;min-height:75vh}
 <header><div class="w"><strong id="brand"></strong><select id="cur"></select><button id="lang"></button></div></header>
 <div id="note"><div class="w" id="notet"></div></div>
 <style>
-.slab{background:var(--slab);color:#fff;padding-block:28px 22px}
+.slab{background:#142e56 var(--metal);color:#fff;padding-block:28px 22px}
 .slab .big{font-size:clamp(38px,9vw,68px);font-weight:700;line-height:1.15}
-.slab .b{border-color:#fff}.slab .p{background:#fff;color:#1447d4}.slab :focus-visible,.res :focus-visible{outline-color:#fff}
+.slab .b{border-color:#fff}.slab .p{background:#fff;color:#142e56}.slab :focus-visible,.res :focus-visible{outline-color:#fff}
 .slab .row{display:flex;flex-wrap:wrap;gap:10px 28px;margin-block:8px 18px}
 .slab svg{display:block;width:100%;height:110px;margin-bottom:14px}
 .act{display:flex;flex-wrap:wrap;gap:10px}
@@ -74,8 +74,8 @@ dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:14px 0}dd{mar
 .cmp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.cmp .bar{grid-column:1/-1}.cmp>bdi{text-align:end}.cmp .me{font-weight:700}.cmp .me+bdi{font-weight:700}.cmp .y i{background:var(--slab)}
 .yr{font-size:clamp(38px,9vw,68px);font-weight:700;line-height:1.1}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-block:14px}.f label{display:grid;gap:4px;font-size:15px}.f select{width:100%;min-height:50px}
 .ask{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.ask div{display:flex;gap:6px}.ask button{min-width:52px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none}.ask [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-textarea.fld{width:100%;min-height:90px;font:inherit;color:inherit}.res{padding:18px;border-radius:12px;background:var(--slab);color:#fff;margin-top:18px}.res .up,.res .dn{color:inherit}.res dl{margin-bottom:0}
-a.b{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.p{color:var(--bg)}.slab a.p{color:#1447d4}
+textarea.fld{width:100%;min-height:90px;font:inherit;color:inherit}.res{padding:18px;border-radius:12px;background:#142e56 var(--metal);color:#fff;margin-top:18px}.res .up,.res .dn{color:inherit}.res dl{margin-bottom:0}
+a.b{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.p{color:var(--bg)}.slab a.p{color:#142e56}
 @media(max-width:600px){nav a{font-size:13px}}
 .d .p{width:100%}#toast{position:fixed;inset:auto 16px 84px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;z-index:9}#toast:empty{display:none}
 </style>
