@@ -85,7 +85,6 @@ a.b{display:inline-grid;place-items:center;text-decoration:none;color:inherit}a.
 <style>
 /* AMAD look: night navy, brushed metal, silver */
 body{background:var(--bg);font-weight:400}
-#sky{position:absolute;inset:0 0 auto;width:100%;height:760px;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 h1,h2{font-weight:300}h2{font-size:24px}h3{font-weight:500}
 header{background:none}header select,header button{background:#ffffff0d;border-color:#ffffff33;border-radius:24px;padding-inline:14px}header select option{background:#0b1a33}
 #note{background:none;color:var(--mut);border-block:1px solid var(--line);font-size:13px}
@@ -117,7 +116,6 @@ main{padding-bottom:30px}footer{border-top:1px solid var(--line);color:var(--mut
 @media (prefers-reduced-motion:reduce){.slab>.w{transform:none}}
 /* Home: obelisk sundial with the words set around it */
 .slab h1[style*="17px"]{font-family:inherit}h1:not([style*="17px"]),h2,.lead,.say{font-family:Amiri,"Times New Roman",serif;font-weight:400}h2{font-size:30px;line-height:1.35}#dlg h2{font-size:28px}
-body[data-v=home] #sky{display:none}
 .hero{position:relative;height:clamp(350px,40vw,500px);max-width:1240px;margin:auto;overflow:hidden}
 #scene,#scene canvas{position:absolute;inset:0;width:100%;height:100%}#scene{-webkit-mask:linear-gradient(#000 84%,transparent);mask:linear-gradient(#000 84%,transparent)}
 .hero .lead{position:absolute;inset:38% 16px auto;display:flex;justify-content:space-between;padding:0;font-size:clamp(42px,10vw,132px);font-weight:400;line-height:1.1;pointer-events:none}
@@ -125,13 +123,17 @@ body[data-v=home] #sky{display:none}
 .cal{position:absolute;color:var(--mut);font-size:13px;line-height:1.5;text-decoration:none;padding:6px 0;background:var(--bg);z-index:1}.cal b{display:block;color:var(--ink);font-weight:400;font-size:15px}
 .cal::after{content:"";position:absolute;top:18px;inset-inline-end:calc(100% + 10px);width:clamp(26px,9vw,150px);border-top:1px solid #ffffff59}
 .cal.hi{top:5%;inset-inline-start:16px}.cal.hi::after{inset-inline:calc(100% + 10px) auto}.cal.lo{bottom:2%;inset-inline-end:16px}
-.cal:hover b{text-decoration:underline;text-underline-offset:4px}
+.cal{border:0;text-align:start}button.cal{min-height:44px}.cal:hover b{text-decoration:underline;text-underline-offset:4px}
 .cols section,#list{background:none;border:0;border-top:1px solid #ffffff38;border-radius:0;box-shadow:none;padding:18px 0 14px}.cols{gap:26px 56px;padding-top:14px}
 .step.ok i{box-shadow:inset 0 0 0 4px var(--bg)}
 .say{font-size:clamp(30px,5.6vw,66px);line-height:1.55;max-width:19em;margin:clamp(50px,9vw,120px) 0 clamp(40px,7vw,90px)}
 @media(max-width:600px){.hero .lead{inset-block-start:41%}html[lang=en] .hero .lead{inset-block-start:34%}html[lang=en] .hero .lead span{width:min-content;text-align:end}html[lang=en] .hero .lead span:first-child{text-align:start}.cal::after{width:34px}}
+.hero h1.lead{margin:0}
+@media(max-width:389px){html[lang=en] header small{display:none}}
+.hero.wide .lead{inset-block-start:34%}
+html[lang=en] .hero.wide .lead{font-size:clamp(36px,6.2vw,82px)}
+@media(max-width:760px){.hero.wide{height:400px}.hero.wide .lead{inset-block-start:3%;justify-content:center;gap:.28em}html[lang=en] .hero.wide .lead{inset-block-start:3%}html[lang=en] .hero.wide .lead span{width:auto;white-space:nowrap}.hero.wide{height:420px}.hero.wide #scene{top:44px;bottom:56px;height:auto}.hero.wide .cal{top:auto;bottom:0;background:none}.hero.wide .cal::after{display:none}}
 </style>
-<canvas id="sky" aria-hidden="true"></canvas>
 <main id="app"></main>
 <footer><div class="w" id="foot"></div></footer>
 <dialog id="dlg"></dialog>
@@ -249,7 +251,7 @@ const H1=x=>`<h1 style="font-size:clamp(34px,6vw,50px);line-height:1.3;margin-bo
 const gainIn=()=>S.gn||(S.gn={a:100000,b:200000,y1:2020,y2:2025});
 function gainOut(){const g=gainIn(),el=$('gout');if(!el)return;
   if(!(g.a>0&&g.b>0)||g.y1>=g.y2){el.innerHTML=`<p class="warn">${L('اكتب مبلغين أكبر من صفر، وخلي سنة النهاية بعد سنة البداية.','Enter two amounts above zero, with the end year after the start year.')}</p>`;return}
-  const k=cpi(g.y1,g.y2),u1=HI.usd[g.y1-Y0],u2=HI.usd[g.y2-Y0],n=(g.b/g.a-1)*100,rl=(g.b/k/g.a-1)*100,us=(g.b/u2/(g.a/u1)-1)*100;
+  const k=cpi(g.y1,g.y2),u1=HI.usd[g.y1-Y0],u2=HI.usd[g.y2-Y0],n=(g.b/g.a-1)*100,rl=(g.b/k/g.a-1)*100,us=(g.b/u2/(g.a/u1)-1)*100;$('cal-hi').innerHTML=sg(n);$('cal-lo').innerHTML=sg(rl);OB.X.tilt=-Math.max(-1,Math.min(1,rl/45))*-.21;
   el.innerHTML=`<div class="res" aria-live="polite"><h3>${n<=0?L('خسرت حتى قبل حساب الغلا.','You lost money even before rising prices.'):rl<-.05?L('كسبت على الورق، لكن فلوسك بقت تشتري أقل.','You gained on paper, but your money buys less.'):L('فلوسك سبقت الغلا.','Your money beat rising prices.')}</h3>
   <dl><dt>${L('المكسب على الورق','Gain on paper')}</dt><dd>${sg(n)}</dd><dt>${L('بعد التضخم','After inflation')}</dt><dd>${sg(rl)}</dd><dt>${L('بالدولار أو الريال أو الدرهم','In dollars, riyals or dirhams')}</dt><dd>${sg(us)}</dd><dt>${L(`محتاج كام في ${g.y2} عشان تفضل زي ما كنت`,`Needed in ${g.y2} just to stay level`)}</dt><dd>${E0(g.a*k)}</dd></dl></div>
   <p class="mut" style="margin-top:10px">${L('الريال والدرهم مربوطين بالدولار، فالنسبة تقريبًا واحدة.','The riyal and dirham are fixed to the dollar, so the percentage is about the same.')}</p>`}
@@ -266,7 +268,7 @@ home(){
   const v=worth(),g=v-START,ids=Object.keys(S.h).sort((a,b)=>S.h[b].q*egp(b)-S.h[a].q*egp(a));
   const steps=[['s1',S.les.includes(0),'#learn'],['s2',S.o.length>0,'#market'],['s3',S.day>0,'day'],['s5',!!S.tmDone,'#time'],['s4',ids.length>=3,'#market']];
   const parts=[[t('cash'),S.cash/v],...ids.map(i=>[by[i].n[S.lang],S.h[i].q*egp(i)/v])];
-  return`<div class="hero"><div id="scene"></div><p class="lead" aria-label="${t('tag')}"><span aria-hidden="true">${L('استثمر','Invest')}</span><span aria-hidden="true">${L('على مهلك','with time')}</span></p><a class="cal hi" href="#time">${L('آخر 2025','End of 2025')}<b>${L('الدولار بـ 47.71 جنيه','$1 = 47.71 EGP')}</b></a><a class="cal lo" href="#time">${L('آخر 2015','End of 2015')}<b>${L('الدولار بـ 7.83 جنيه','$1 = 7.83 EGP')}</b></a></div><div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:400">${t('total')}</h1><div class="big">${M(v,0)}</div>
+  return`${hero(L('استثمر','Invest'),L('على مهلك','with time'),[L('آخر 2025','End of 2025'),L('الدولار بـ 47.71 جنيه','$1 = 47.71 EGP'),'#time'],[L('آخر 2015','End of 2015'),L('الدولار بـ 7.83 جنيه','$1 = 7.83 EGP'),'#time'],'home')}<div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:400">${t('total')}</h1><div class="big">${M(v,0)}</div>
   <div class="row"><span>${t('gain')} <b><bdi dir="ltr">${g>0?'+':''}${num(Math.abs(g/START*100)<.005?0:g/START*100)}%</bdi></b></span><span>${t('cash')} <b>${M(S.cash,0)}</b></span><span>${t('day')} <b>${S.day}</b></span></div>
   ${S.hist.length>2?line(S.hist,600,110,3,'#ffffff26'):''}
   <div class="act"><button class="b p" data-day="1">${t('next')}</button><button class="b" data-day="5">${t('week')}</button></div><p style="font-size:14px;margin-top:10px">${t('nexth')}</p></div></div>
@@ -274,61 +276,111 @@ home(){
   ${S.o.length?`<button class="go" data-go="#orders"><b>${t('orders')}</b><i></i></button>`:''}${ids.some(i=>S.h[i].q*egp(i)/v>.5)?`<p class="warn">${t('conc')}</p>`:''}</section>
   <div><section><h2>${L('جديد','New')}</h2>${[['#time',L('آلة الزمن','Time machine'),L('عيش من 2015 لـ 2025 وشوف فلوسك كانت هتبقى كام','Live 2015 to 2025 and see what your money would become')],['#tools',L('مكسبك الحقيقي','Your real gain'),L('بعد التضخم وبالدولار','After inflation and in dollars')],['scam',L('العرض ده نصب؟','Is this offer a scam?'),L('9 أسئلة قبل ما تحول فلوس','9 questions before you send money')]].map(x=>`<button class="go" data-go="${x[0]}"><span><b>${x[1]}</b><span class="mut">${x[2]}</span></span><i></i></button>`).join('')}</section>${steps.every(s=>s[1])?'':`<section><h2>${t('first')}</h2>${steps.map(s=>`<button class="step ${s[1]?'ok':''}" data-go="${s[2]}"><i></i><span>${t(s[0])}${s[1]?' · '+t('done'):''}</span></button>`).join('')}</section>`}
   ${ids.length?`<section><h2 style="margin-bottom:12px">${t('split')}</h2>${parts.map(p=>`<div style="display:flex;justify-content:space-between;gap:12px"><span>${p[0]}</span><bdi>${num(p[1]*100,1)}%</bdi></div><div class="bar"><i style="width:${p[1]*100}%"></i></div>`).join('')}</section>`:''}</div></div><div class="w"><p class="say">${L('فلوسك محتاجة وقت، مش استعجال. اتعلم الأول، وجرّب من غير ما تخسر جنيه، وبعدها قرر على مهلك.','Money needs time, not haste. Learn first, practise without losing a pound, then decide at your own pace.').split(' ').map(x=>`<span>${x}</span>`).join(' ')}</p></div>`},
-market(){return`<div class="w"><section><h1 style="font-size:clamp(34px,6vw,50px);line-height:1.3;margin-bottom:14px">${t('market')}</h1><input class="fld" id="q" type="search" aria-label="${t('search')}" placeholder="${t('search')}" autocomplete="off"><div class="chips">${['','EG','SA','AE'].map(c=>`<button data-f="${c}" aria-pressed="${filt===c}">${c?CTRY[c][S.lang]:t('all')}</button>`).join('')}</div><div id="list"></div></section></div>`},
-time(){const m=TM(),k=cpi(m.start,m.y);
-  if(!m.on)return`<div class="slab"><div class="w">${H1(L('لو رجع بيك الزمن، كنت هتحط فلوسك فين؟','If you could go back, where would you put your money?'))}<p style="max-width:60ch;margin-bottom:16px">${L('اختار سنة ومبلغ، ووزّع فلوسك. بعدها عيش سنة بسنة وشوف اللي حصل فعلًا في مصر.','Pick a year and an amount, then split your money. Live through it year by year and see what really happened in Egypt.')}</p></div></div>
+market(){return`${hero(L('شركات','Companies'),L('تعرفها','you know'),[L('كل برج شركة','One tower per company'),L('15 شركة في 3 دول','15 companies, 3 countries')],[L('ارتفاع البرج','Tower height'),L('أداؤها في 60 يوم تدريب','60 practice days')],'wide')}<div class="w"><section><input class="fld" id="q" type="search" aria-label="${t('search')}" placeholder="${t('search')}" autocomplete="off"><div class="chips">${['','EG','SA','AE'].map(c=>`<button data-f="${c}" aria-pressed="${filt===c}">${c?CTRY[c][S.lang]:t('all')}</button>`).join('')}</div><div id="list"></div></section></div>`},
+time(){const m=TM(),k=cpi(m.start,m.y),top0=hero(L('ارجع','Go back'),L('بالزمن','in time'),[L('الرمل اللي فاضل','Sand still to fall'),m.on?L(`${YN-m.y} سنين لحد ${YN}`,`${YN-m.y} years to ${YN}`):L('10 سنين من عمر فلوسك','10 years of your money')],[L('إنت دلوقتي في','You are now in'),m.on?L(`آخر ${m.y}`,`end of ${m.y}`):L(`آخر ${m.start}`,`end of ${m.start}`)],'wide');
+  if(!m.on)return top0+`<div class="w"><h2>${L('كنت هتحط فلوسك فين؟','Where would you put your money?')}</h2><p style="max-width:60ch;margin-top:6px">${L('اختار سنة ومبلغ، ووزّع فلوسك. بعدها عيش سنة بسنة وشوف اللي حصل فعلًا في مصر.','Pick a year and an amount, then split your money. Live through it year by year and see what really happened in Egypt.')}</p></div>
   <div class="w"><div class="f"><label for="tmy">${L('ابدأ من آخر سنة','Start from the end of')}<select class="fld" id="tmy">${[2015,2016,2017,2018,2019,2020,2021,2022,2023].map(y=>`<option ${y===m.start?'selected':''}>${y}</option>`).join('')}</select></label><label for="tma">${L('المبلغ بالجنيه','Amount in pounds')}<input class="fld" id="tma" inputmode="numeric" value="${m.amt}"></label></div><h2 style="margin-top:20px">${L('وزّع فلوسك','Split your money')}</h2>${mixUI(m)}<button class="b p" id="tmgo" style="width:100%;margin-top:18px" ${m.mix.reduce((a,b)=>a+b)===100?'':'disabled'}>${L('ارجع بالزمن','Go back in time')}</button>${src()}</div>`;
   const end=m.y===YN,real=m.v/k,g=(m.v/m.amt-1)*100,rg=(real/m.amt-1)*100;
-  const top=`<div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:400">${end?L(`وصلت لآخر ${YN}`,`You reached the end of ${YN}`):L('إحنا في آخر سنة','It is the end of')}</h1><div class="yr">${end?E0(m.v):m.y}</div><div class="row">${end?'':`<span>${L('معاك','You have')} <b>${E0(m.v)}</b></span>`}<span>${L('بدأت بـ','You started with')} <b>${E0(m.amt)}</b></span><span>${L('على الورق','On paper')} <b>${sg(g)}</b></span><span>${L('بعد الغلا','After rising prices')} <b>${sg(rg)}</b></span></div>${m.log.length>2?line(m.log,600,110,3,'#ffffff26'):''}`;
+  const top=top0+`<div class="slab"><div class="w"><h1 style="font-size:17px;font-weight:400">${end?L(`وصلت لآخر ${YN}`,`You reached the end of ${YN}`):L('إحنا في آخر سنة','It is the end of')}</h1><div class="yr">${end?E0(m.v):m.y}</div><div class="row">${end?'':`<span>${L('معاك','You have')} <b>${E0(m.v)}</b></span>`}<span>${L('بدأت بـ','You started with')} <b>${E0(m.amt)}</b></span><span>${L('على الورق','On paper')} <b>${sg(g)}</b></span><span>${L('بعد الغلا','After rising prices')} <b>${sg(rg)}</b></span></div>${m.log.length>2?line(m.log,600,110,3,'#ffffff26'):''}`;
   if(!end)return top+`<p style="margin-bottom:14px;max-width:60ch">${m.y===m.start?L('لسه البداية. اللي جاي مجهول، زي ما كان وقتها.','This is the start. What comes next is unknown, just as it was then.'):EV[m.y][S.lang]}</p><div class="act"><button class="b p" id="tmn" ${m.mix.reduce((a,b)=>a+b)===100?'':'disabled'}>${L(`عيش سنة ${m.y+1}`,`Live through ${m.y+1}`)}</button><button class="b" id="tmx">${L('ابدأ من جديد','Start over')}</button></div></div></div><div class="w"><section><h2>${L('عايز تغير التوزيع؟','Want to change your split?')}</h2><p class="mut">${L('التوزيع ده هيتطبق على فلوسك كلها في السنة الجاية.','This split applies to all your money for the coming year.')}</p>${mixUI(m)}</section></div>`;
   const rows=[[L('اختياراتك','Your choices'),m.v,1],...AS.map(a=>[L('كله في ','All in ')+a[1][S.lang],m.amt*grow(a[0],m.start,YN)])].sort((a,b)=>b[1]-a[1]);
   const msg=L(`رجعت بالزمن لآخر ${m.start} ومعايا ${num(m.amt,0)} جنيه، ووصلت لآخر 2025 ومعايا ${num(m.v,0)} جنيه. بس بعد الغلا قيمتهم بقت ${num(real,0)} جنيه بفلوس زمان. تقدر تعمل أحسن مني؟\n${LINK}`,`I went back to the end of ${m.start} with EGP ${num(m.amt,0)} and reached the end of 2025 with EGP ${num(m.v,0)}. After rising prices that is worth EGP ${num(real,0)} in old money. Can you do better?\n${LINK}`);
   return top+`<div class="act"><a class="b p" href="${wa(msg)}" target="_blank" rel="noopener">${L('تحدى أصحابك على واتساب','Challenge friends on WhatsApp')}</a><button class="b" id="tmx">${L('جرب تاني','Try again')}</button></div></div></div><div class="w cols"><section><h2 style="margin-bottom:12px">${L('لو كنت اخترت حاجة واحدة','If you had picked just one')}</h2>${cmpUI(rows)}</section><section><h2>${L('إيه اللي نتعلمه؟','What does this show?')}</h2><p style="margin-top:10px">${L(`عشان ${num(m.amt,0)} جنيه يفضلوا يشتروا نفس الحاجة، كان لازم يبقوا ${num(m.amt*k,0)} جنيه في آخر ${YN}.`,`For EGP ${num(m.amt,0)} to keep buying the same things, it had to become EGP ${num(m.amt*k,0)} by the end of ${YN}.`)}</p><p style="margin-top:10px">${L('سهل نعرف الاختيار الأحسن بعد ما حصل. وقتها محدش كان عارف، والفترة الجاية ممكن تبقى مختلفة تمامًا.','The best choice is easy to see afterwards. Nobody knew it then, and the next years could look completely different.')}</p>${src()}</section></div>`},
 tools(){const g=gainIn(),yo=(v,a,b)=>Array.from({length:b-a+1},(_,i)=>`<option ${a+i===v?'selected':''}>${a+i}</option>`).join('');
-  return`<div class="w"><section id="s-gain">${H1(L('مكسبك الحقيقي','Your real gain'))}<p style="max-width:62ch">${L('الرقم زاد، بس هل فلوسك بقت تشتري أكتر؟ غيّر الأرقام وشوف.','The number went up, but does your money buy more? Change the figures and see.')}</p><div class="f"><label for="ga">${L('كان معاك (جنيه)','You had (EGP)')}<input class="fld" id="ga" inputmode="numeric" value="${g.a}"></label><label for="gy1">${L('آخر سنة','At the end of')}<select class="fld" id="gy1">${yo(g.y1,2015,2024)}</select></label><label for="gb">${L('بقى معاك (جنيه)','It became (EGP)')}<input class="fld" id="gb" inputmode="numeric" value="${g.b}"></label><label for="gy2">${L('آخر سنة','At the end of')}<select class="fld" id="gy2">${yo(g.y2,2016,2025)}</select></label></div><div id="gout"></div>${src()}</section>
+  return`${hero(L('احسبها','Weigh it'),L('صح','right'),[L('المكسب على الورق','Gain on paper'),'','gain'],[L('بعد التضخم','After inflation'),'','gain'],'wide')}<div class="w"><section id="s-gain"><h2 style="font-size:34px">${L('مكسبك الحقيقي','Your real gain')}</h2><p style="max-width:62ch">${L('الرقم زاد، بس هل فلوسك بقت تشتري أكتر؟ غيّر الأرقام وشوف.','The number went up, but does your money buy more? Change the figures and see.')}</p><div class="f"><label for="ga">${L('كان معاك (جنيه)','You had (EGP)')}<input class="fld" id="ga" inputmode="numeric" value="${g.a}"></label><label for="gy1">${L('آخر سنة','At the end of')}<select class="fld" id="gy1">${yo(g.y1,2015,2024)}</select></label><label for="gb">${L('بقى معاك (جنيه)','It became (EGP)')}<input class="fld" id="gb" inputmode="numeric" value="${g.b}"></label><label for="gy2">${L('آخر سنة','At the end of')}<select class="fld" id="gy2">${yo(g.y2,2016,2025)}</select></label></div><div id="gout"></div>${src()}</section>
   <section id="s-scam"><h2 style="font-size:28px">${L('العرض ده نصب؟','Is this offer a scam?')}</h2><p style="max-width:62ch;margin-top:6px">${L('حد عرض عليك استثمار؟ جاوب قبل ما تحول أي فلوس.','Has someone offered you an investment? Answer these before sending any money.')}</p>${SC.map((q,i)=>`<div class="ask"><span>${q[0][S.lang]}</span><div>${[1,0].map(v=>`<button data-sc="${i}" data-v="${v}" aria-pressed="${sc[i]===v}">${v?L('آه','Yes'):L('لأ','No')}</button>`).join('')}</div></div>`).join('')}<div id="sout">${scOut()}</div></section>
   <section id="s-fb"><h2 style="font-size:28px">${L('قولنا رأيك','Tell us what you think')}</h2><p style="max-width:62ch;margin:6px 0 12px">${L('اكتب رأيك، وبعدها ابعته على واتساب للشخص اللي بعتلك اللينك. مفيش حاجة بتتبعت لوحدها.','Write your feedback, then send it on WhatsApp to whoever sent you the link. Nothing is sent automatically.')}</p><div class="ask"><span>${L('من 1 لـ 5، التطبيق مفيد قد إيه؟','From 1 to 5, how useful is the app?')}</span></div><div class="chips">${[1,2,3,4,5].map(n=>`<button data-rate="${n}" aria-pressed="${fb.r===n}">${n}</button>`).join('')}</div><label for="fa">${L('إيه أكتر حاجة ماكانتش واضحة؟','What was least clear?')}</label><textarea class="fld" id="fa"></textarea><label for="fbb">${L('إيه اللي يخليك تستخدمه تاني؟','What would make you use it again?')}</label><textarea class="fld" id="fbb"></textarea><a class="b p" id="fsend" target="_blank" rel="noopener" style="width:100%;margin-top:12px">${L('ابعت على واتساب','Send on WhatsApp')}</a></section></div>`},
-learn(){return`<div class="w"><section><h1 style="font-size:clamp(34px,6vw,50px);line-height:1.3;margin-bottom:10px">${t('learn')}</h1>${LES.map((l,i)=>`<details ${i===(LES.findIndex((_,j)=>!S.les.includes(j)))?'open':''}><summary>${l[0][S.lang]}${S.les.includes(i)?`<span class="mut">${t('done')}</span>`:''}</summary><p>${l[1][S.lang]}</p><h3>${l[2][S.lang]}</h3><div class="ans">${(i%2?[1,0]:[0,1]).map(a=>`<button class="b" data-les="${i}" data-a="${a}">${l[3][a][S.lang]}</button>`).join('')}</div></details>`).join('')}</section></div>`},
+learn(){return`${hero(L('ابني','Build'),L('معرفتك','knowledge'),[L('كل درس بيبني دور','Each lesson adds a level'),L('6 دروس قصيرة','6 short lessons')],[L('خلصت','You finished'),L(`${S.les.length} من 6`,`${S.les.length} of 6`)],'wide')}<div class="w"><section>${LES.map((l,i)=>`<details ${i===(LES.findIndex((_,j)=>!S.les.includes(j)))?'open':''}><summary>${l[0][S.lang]}${S.les.includes(i)?`<span class="mut">${t('done')}</span>`:''}</summary><p>${l[1][S.lang]}</p><h3>${l[2][S.lang]}</h3><div class="ans">${(i%2?[1,0]:[0,1]).map(a=>`<button class="b" data-les="${i}" data-a="${a}">${l[3][a][S.lang]}</button>`).join('')}</div></details>`).join('')}</section></div>`},
 orders(){return`<div class="w"><section><h1 style="font-size:clamp(34px,6vw,50px);line-height:1.3;margin-bottom:10px">${t('orders')}</h1>${S.o.length?S.o.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${t(o.side)} · ${by[o.id].n[S.lang]}</b><span class="mut"><bdi>${num(o.q,0)}</bdi> × ${cash(o.p,CTRY[by[o.id].c][2])} · ${t('day')} ${o.day}</span></span><b class="e">${M(o.tot)}</b></div>`).join(''):`<p>${t('noord')}</p>`}<p class="mut" style="margin-block:28px 10px">${t('saved')}</p><button class="b" id="reset">${t('reset')}</button></section></div>`}};
 const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,IC={home:ic('M4 7.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7.5 15 4v3.5M15.5 13.5h4.5'),market:ic('M4 19V5M4 19h16M8 15l4-5 3 3 5-7'),time:ic('M12 7v5l3.5 2M4.5 9A8 8 0 1 1 4 12.5M4 5v4h4'),tools:ic('M12 3.5l7 2.7v5.3c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6.200zM9 12l2.200 2.200L15.300 10'),learn:ic('M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13')};
 const view=()=>V[location.hash.slice(1)]?location.hash.slice(1):'home';
 function list(){const s=query.trim().toLowerCase(),a=CO.filter(c=>(!filt||c.c===filt)&&(!s||(c.id+' '+c.n.join(' ')).toLowerCase().includes(s)));$('list').innerHTML=a.map(c=>row(c.id)).join('')||`<p>${t('nores')}</p>`}
-// Obelisk sundial: a lit, shadow-casting model drawn as silver dots (WebGL, no library)
-const OB=(()=>{const cv=document.createElement('canvas'),o={grow:1,mount(){const h=$('scene');if(h&&gl&&cv.parentNode!==h){h.append(cv);kick()}}};cv.setAttribute('aria-hidden','true');
-  const gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl)return o;
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<700;
-  // tiers: [bottom y, top y, bottom half width, top half width]
-  const T=[[0,.17,1.02,1.02],[.17,.36,.7,.7],[.36,3.45,.36,.235],[3.45,3.95,.235,0]],P=[],Q=[];let sd=9;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
-  const put=(x,y,z,nx,ny,nz,m)=>P.push(x,y,z,nx,ny,nz,m,R());
-  const F=[[1,0],[0,1],[-1,0],[0,-1]];
-  T.forEach(([a,b,h0,h1],k)=>{const sl=(h0-h1)/(b-a),len=Math.hypot(1,sl);
-    F.forEach(([fx,fz])=>{const n=Math.round((b-a)*(h0+h1)*(small?5800:12500)*(k===3?1.7:1));
-      for(let i=0;i<n;i++){let v=R();if(k===3)v=1-Math.sqrt(1-v);const y=a+(b-a)*v,h=h0+(h1-h0)*v,u=(R()*2-1);let m=1;
-        if(k===2){const e=Math.abs(u);if(e>.84)m=1.35;else if(e>.78)m=.25;const q=v*11;if(e<.7&&q>.6&&Math.abs(q-Math.round(q))<.055)m=.12;const g=.62*Math.sin(v*9.5)*(1-v*.3)*.6;if(Math.abs(u-g)<.055)m=1.7}
-        put(fx*h-fz*u*h,y,fz*h+fx*u*h,fx/len,sl/len,fz/len,m)}
-      const p=(s,hh,y)=>[fx*hh-fz*s*hh,y,fz*hh+fx*s*hh];Q.push(...p(-1,h0,a),...p(1,h0,a),...p(1,h1,b),...p(-1,h0,a),...p(1,h1,b),...p(-1,h1,b))});
-    if(k<2){const nx=T[k+1][2];for(let i=0;i<(small?3600:5600);i++){const x=(R()*2-1)*h0,z=(R()*2-1)*h0;if(Math.max(Math.abs(x),Math.abs(z))>nx)put(x,b,z,0,1,0,1)}Q.push(-h0,b,-h0,h0,b,-h0,h0,b,h0,-h0,b,-h0,h0,b,h0,-h0,b,h0)}});
-  for(let i=0,n=small?27000:62000;i<n;i++){const q=Math.sqrt(R())*4.5,a=R()*6.2832,x=Math.cos(a)*q,z=Math.sin(a)*q;let m=.62;const hr=a/6.2832*24,dh=Math.abs(hr-Math.round(hr))*6.2832/24*q;
-    if(Math.abs(q-3.3)<.02||Math.abs(q-3.85)<.02)m=2.4;else if(q>3.3&&q<3.85&&dh<.03)m=2.4;else if(q>1.5&&q<3.3&&dh<.012&&Math.round(hr)%2===0)m=1.5;else if(q>3.95)m=.62*Math.max(0,1-(q-3.95)/.55);put(x,0,z,0,1,0,m)}
-  const vs='attribute vec3 p,n;attribute vec2 k;uniform mat4 M;uniform vec3 L,E;uniform float S,G;varying float c;float hw(float y){return y<.17?1.02:y<.36?.7:y<3.45?mix(.36,.235,(y-.36)/3.09):y<3.95?mix(.235,0.,(y-3.45)/.5):-1.;}void main(){float sh=0.;for(int i=1;i<44;i++){vec3 q=p+n*.02+L*float(i)*.13;if(q.y>3.95||sh>.5)break;if(q.y<3.95*G&&max(abs(q.x),abs(q.z))<hw(q.y))sh=1.;}float d=max(dot(n,L),0.);float I=(.07+1.25*d*(1.-sh*.95))*k.x;if(n.y>.99&&p.y<.01)I=(.02+.95*(1.-sh))*k.x*smoothstep(4.6,2.2,length(p.xz))+(k.x>1.4?.25*(1.-sh*.7):0.);gl_Position=M*vec4(p,1.);gl_Position.z-=.004*gl_Position.w;c=clamp(I,0.,1.);if(k.y>I||p.y>4.*G||dot(n,E-p)<0.)gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=S*(.72+.5*c)*10./gl_Position.w;}',
+// 3D scenes: lit, shadow-casting models drawn as silver dots (WebGL, no library). One model per tab
+const OB=(()=>{const cv=document.createElement('canvas'),X={sand:1,done:0,sel:-1,tilt:0},E={...X},o={grow:1,X,mount(v,set){Object.assign(X,set);const h=$('scene');if(!h||!gl||!SC[v])return;if(cur!==v)Object.assign(E,X);cur=v;if(cv.parentNode!==h)h.append(cv);kick()}};cv.setAttribute('aria-hidden','true');let cur='';
+  const gl=cv.getContext('webgl',{alpha:true,antialias:true});if(!gl)return o;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<700,TAU=6.28319;
+  function build(f){let sd=9;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,parts=[],P=[],Q=[],B=[];
+    const put=(a,n,m,g=0)=>P.push(a[0],a[1],a[2],n[0],n[1],n[2],m,R(),g),add=(area,fn)=>parts.push([area,fn]);
+    const quad=(a,b,c,d)=>Q.push(...a,...b,...c,...a,...c,...d);
+    const M={R,add,put,shade:(...b)=>B.push(b),
+      // box with optional taper; tex(u 0..1, v 0..1, side) returns brightness
+      box(cx,cz,y0,y1,h0,h1=h0,{g=0,tex=()=>1,top=1,solid=1,w=1}={}){const sl=(h0-h1)/(y1-y0),ln=Math.hypot(1,sl);[[1,0],[0,1],[-1,0],[0,-1]].forEach(([fx,fz],k)=>{
+          add((y1-y0)*(h0+h1)*w,()=>{let v=R();if(h1<h0*.2)v=1-Math.sqrt(1-v);const h=h0+(h1-h0)*v,u=R()*2-1;put([cx+fx*h-fz*u*h,y0+(y1-y0)*v,cz+fz*h+fx*u*h],[fx/ln,sl/ln,fz/ln],tex(u/2+.5,v,k),g)});
+          if(solid){const c=(s,h,y)=>[cx+fx*h-fz*s*h,y,cz+fz*h+fx*s*h];quad(c(-1,h0,y0),c(1,h0,y0),c(1,h1,y1),c(-1,h1,y1))}});
+        if(top&&h1>.01){add(4*h1*h1*top,()=>put([cx+(R()*2-1)*h1,y1,cz+(R()*2-1)*h1],[0,1,0],1,g));if(solid)quad([cx-h1,y1,cz-h1],[cx+h1,y1,cz-h1],[cx+h1,y1,cz+h1],[cx-h1,y1,cz+h1])}},
+      // surface of revolution, radius rf(y)
+      rev(cx,cz,y0,y1,rf,{g=0,m=1,cap=0,w=1}={}){const mid=(rf(y0)+rf((y0+y1)/2)+rf(y1))/3;add((y1-y0)*TAU*mid*w,()=>{const y=y0+(y1-y0)*R(),a=R()*TAU,q=rf(y),d=(rf(y+.01)-rf(y-.01))/.02,l=Math.hypot(1,d);put([cx+Math.cos(a)*q,y,cz+Math.sin(a)*q],[Math.cos(a)/l,-d/l,Math.sin(a)/l],m,g)});
+        if(cap)add(Math.PI*rf(y1)**2*w,()=>{const q=Math.sqrt(R())*rf(y1),a=R()*TAU;put([cx+Math.cos(a)*q,y1,cz+Math.sin(a)*q],[0,1,0],m,g)})},
+      line(a,b,g,m=1.6){const l=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);add(l*.07,()=>{const t=R();put(a.map((x,i)=>x+(b[i]-x)*t),[.35,.35,.87],m,g)})},
+      ground(rad,mark){add(Math.PI*rad*rad*.42,()=>{const q=Math.sqrt(R())*rad,a=R()*TAU,x=Math.cos(a)*q,z=Math.sin(a)*q,e=q/rad;put([x,0,z],[0,1,0],(mark(x,z,q,a)||.62)*(e>.72?Math.max(0,(1-e)/.28):1),0)})}};
+    f(M);const tot=parts.reduce((a,b)=>a+b[0],0),N=small?64000:140000;parts.forEach(([a,fn])=>{for(let i=Math.round(N*a/tot);i>0;i--)fn()});
+    const bf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return b};
+    return{p:bf(P),q:Q.length?bf(Q):null,np:P.length/9,nq:Q.length/3,B,sz:Math.min(1.75,Math.max(.8,Math.sqrt(tot/N*9500)))}}
+  const ring=(q,...rs)=>rs.some(x=>Math.abs(q-x)<.022),RG=y=>.09+.95*Math.sin(1.9*Math.min(1,Math.abs(y-1.9)/1.62));
+  const SC={
+    home:{ty:1.78,ey:3.7,an:.62,fl:4.05,H:4,make(M){[[0,.17,1.02],[.17,.36,.7]].forEach(([a,b,h])=>{M.box(0,0,a,b,h);M.shade(-h,a,-h,h,b,h)});
+      M.box(0,0,.36,3.45,.36,.235,{top:0,w:2.2,tex:(u,v)=>{u=u*2-1;const e=Math.abs(u),q=v*11;return e>.84?1.35:e>.78?.25:e<.7&&q>.6&&Math.abs(q-Math.round(q))<.055?.12:Math.abs(u-.37*Math.sin(v*9.5)*(1-v*.3))<.055?1.7:1}});M.box(0,0,3.45,3.95,.235,0,{top:0,w:2.2});
+      for(let i=0;i<6;i++){const a=.36+i*.515,h=.36-(i+1)*.0208;M.shade(-h,a,-h,h,a+.515,h)}M.shade(-.13,3.45,-.13,.13,3.7,.13);
+      M.ground(4.5,(x,z,q,a)=>{const hr=a/TAU*24,d=Math.abs(hr-Math.round(hr))*TAU/24*q;return ring(q,3.3,3.85)||(q>3.3&&q<3.85&&d<.03)?2.4:q>1.5&&q<3.3&&d<.012&&Math.round(hr)%2===0?1.5:0})}},
+    // one tower per company; height = change over the last 60 practice days
+    market:{ty:1.05,ey:5.2,an:.72,fl:3.5,H:3.7,key:()=>S.day,make(M){const ch=CO.map(c=>now(c.id)/price(c.id,S.day-59)),lo=Math.min(...ch),hi=Math.max(...ch),ct=['EG','SA','AE'];const slot=[];for(let z=0;z<4;z++)for(let x=0;x<4;x++)slot.push([(x-1.5)*1.02,(1.5-z)*1.02]);
+      CO.forEach((c,i)=>{const[x,z]=slot[c.c==='AE'?i:i],h=.55+2.75*(ch[i]-lo)/(hi-lo||1),w=.33,g=20+ct.indexOf(c.c),fl=Math.round(h/.17);M.box(x,z,0,h,w,w,{g,tex:(u,v)=>{const a=v*fl%1,b=u*4%1;return u<.05||u>.95?1.2:a<.2?.16:b<.14?.45:1}});M.shade(x-w,0,z-w,x+w,h,z+w)});
+      M.ground(4.4,(x,z)=>{const a=Math.abs((x/1.02+8)%1-0),b=Math.abs((z/1.02+8)%1-0);return Math.max(Math.abs(x),Math.abs(z))<3.1&&(a<.025||b<.025)?1.7:0})}},
+    // hourglass; X.sand = share of sand still above
+    time:{ty:1.92,ey:3.3,an:.35,fl:3.95,H:4.1,make(M){[[0,.2],[3.6,3.8]].forEach(([a,b])=>{M.rev(0,0,a,b,()=>1.22,{cap:1});M.shade(-.95,a,-.95,.95,b,.95)});for(let i=0;i<4;i++){const a=.6+i*TAU/4;M.rev(Math.cos(a)*1.1,Math.sin(a)*1.1,.2,3.6,y=>.05+.018*Math.sin(y*9),{w:2.4})}
+      M.rev(0,0,.28,3.52,RG,{g:6,w:.8});[[.3,1.2,.75],[2.6,3.5,.75],[1.2,2.6,.32]].forEach(([a,b,h])=>M.shade(-h,a,-h,h,b,h));
+      const vol=(a,b,g)=>M.add(4.2,()=>{const y=a+(b-a)*M.R(),q=Math.sqrt(M.R())*RG(y)*.9,t=M.R()*TAU;M.put([Math.cos(t)*q,y,Math.sin(t)*q],[0,1,0],1,g)});vol(1.9,3.3,5);vol(.3,1.62,7);M.add(.25,()=>{const t=M.R()*TAU,q=.03*M.R();M.put([Math.cos(t)*q,M.R(),Math.sin(t)*q],[0,1,0],1,4)});
+      M.ground(4.2,(x,z,q,a)=>{const hr=a/TAU*11,d=Math.abs(hr-Math.round(hr))*TAU/11*q;return ring(q,2.5,3.1)||(q>2.5&&q<3.1&&d<.03)?2.3:0})}},
+    // balance scale; X.tilt = angle of the beam
+    tools:{ty:1.72,ey:3,an:.18,fl:3.55,H:4.2,make(M){M.box(0,0,0,.16,1);M.box(0,0,.16,.32,.68);M.shade(-1,0,-1,1,.16,1);M.shade(-.68,.16,-.68,.68,.32,.68);M.rev(0,0,.32,3.35,y=>.1+.05*Math.exp(-((y-.4)**2)*30)+.035*Math.exp(-((y-1.9)**2)*60),{w:2.4});M.shade(-.09,.3,-.09,.09,3.3,.09);M.rev(0,0,3.35,3.62,y=>Math.sqrt(Math.max(0,.0185-(y-3.485)**2)),{w:3});
+      const LB=1.6,Y=3.2;for(const s of[-1,1]){M.add(.75,()=>{const t=M.R(),a=M.R()*TAU,h=.075*(1-t*.6);M.put([s*t*LB,Y+Math.sin(a)*h+.1*Math.sin(t*3.14),Math.cos(a)*.05],[0,Math.sin(a),Math.cos(a)],1.1,1)});const g=s<0?2:3,x=s*LB;for(let i=0;i<3;i++){const a=.5+i*TAU/3;M.line([x,Y,0],[x+Math.cos(a)*.66,1.42,Math.sin(a)*.66],g)}
+        M.rev(x,0,1.3,1.42,y=>.42+.27*Math.sqrt((y-1.3)/.12),{g,w:1.8});M.add(1.7,()=>{const q=Math.sqrt(M.R())*.67,a=M.R()*TAU;M.put([x+Math.cos(a)*q,1.4,Math.sin(a)*q],[0,1,0],.8,g)})}
+      for(let i=0;i<5;i++)M.rev(-LB,0,1.42+i*.1,1.5+i*.1,()=>.3,{g:2,cap:i===4,w:2});M.box(LB,0,1.42,1.9,.27,.27,{g:3,solid:0,w:1.5,tex:(u,v)=>Math.abs(u-.5)>.43||Math.abs(v-.5)>.42?1.3:.8});
+      M.ground(4.3,(x,z,q)=>ring(q,2.7,3.2)?2.3:0)}},
+    // stepped pyramid; X.done = lessons finished
+    learn:{ty:1.3,ey:4,an:.7,fl:3.5,H:3.9,make(M){for(let i=0;i<6;i++){const h=2.1-i*.33,a=i*.46,n=Math.round(h*5);M.box(0,0,a,a+.46,h,h-.05,{g:10+i,tex:(u,v)=>{const c=v<.5?0:.5;return v<.04||Math.abs(v-.5)<.035||(u*n+c)%1<.045?.14:1}});M.shade(-h+.04,a,-h+.04,h-.04,a+.46,h-.04)}M.box(0,0,2.76,3.3,.4,0,{g:15,top:0,w:1.4});M.shade(-.2,2.76,-.2,.2,3.05,.2);
+      M.ground(4.8,(x,z)=>{const q=Math.max(Math.abs(x),Math.abs(z));return ring(q,2.75,3.05)?2.2:0})}}};
+  const vs=`attribute vec3 p,n,k;uniform mat4 M;uniform vec3 L,E,Ba[16],Bb[16];uniform vec4 X;uniform float S,G,T;uniform int N;varying float c;
+  void main(){float g=k.z;vec3 q=p,nn=n;float hide=0.;vec2 cs=vec2(cos(X.w),sin(X.w));
+   if(g>.5&&g<1.5){vec2 d=q.xy-vec2(0.,3.2);q.xy=vec2(0.,3.2)+vec2(d.x*cs.x-d.y*cs.y,d.x*cs.y+d.y*cs.x);}
+   else if(g>1.5&&g<3.5){float s=g<2.5?-1.6:1.6;q.xy+=vec2(s*cs.x-s,s*cs.y);}
+   else if(g>3.5&&g<4.5){q.y=mix(1.95,.35,fract(p.y+T*.45));if(X.x<.02)hide=1.;}
+   else if(g>4.5&&g<5.5){if(q.y>1.9+X.x*1.35-.12*length(q.xz)*(1.-X.x))hide=1.;}
+   else if(g>6.5&&g<7.5){if(q.y>.3+(1.-X.x)*1.45-.42*length(q.xz)*step(.001,1.-X.x))hide=1.;if(X.x>.995)hide=1.;}
+   vec3 v=normalize(E-q);float f=dot(nn,v),I;
+   if(f<0.||q.y>4.3*G)hide=1.;
+   if(hide<.5){float sh=0.;vec3 o=q+nn*.035,iv=1./(L+vec3(1e-4));for(int i=0;i<16;i++){if(i>=N)break;vec3 a=(Ba[i]-o)*iv,b=(Bb[i]-o)*iv,mn=min(a,b),mx=max(a,b);if(min(mx.x,min(mx.y,mx.z))>max(0.,max(mn.x,max(mn.y,mn.z))))sh=1.;}
+    if(g>.5&&g<8.)sh*=.25;
+    I=(.07+1.25*max(dot(nn,L),0.)*(1.-sh*.95))*k.x;
+    if(nn.y>.99&&p.y<.005&&g<.5)I=(.02+.95*(1.-sh))*k.x*smoothstep(4.7,2.3,length(p.xz))+(k.x>1.4?.25*(1.-sh*.7):0.);
+    if(g>5.5&&g<6.5)I=.05+.85*pow(1.-f,2.2);
+    if((g>4.5&&g<5.5)||(g>6.5&&g<7.5)||(g>3.5&&g<4.5))I=.55+.4*k.y;
+    if(g>9.5&&g<16.)I=mix(.12+I*.42,I*1.15,clamp(X.y-(g-10.),0.,1.));
+    if(g>19.5){I+=.17*k.x;if(X.z>-.5&&abs(X.z-(g-20.))>.5)I*=.2;}}
+   gl_Position=M*vec4(q,1.);gl_Position.z-=.004*gl_Position.w;c=clamp(I,0.,1.);if(hide>.5||k.y>I)gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=S*(.72+.5*c)*10./gl_Position.w;}`,
    fs='precision mediump float;varying float c;void main(){vec2 q=gl_PointCoord-.5;float a=smoothstep(.5,.3,length(q));vec3 col=mix(vec3(.40,.56,.80),vec3(.97,.98,1.),c);gl_FragColor=vec4(col*a,a);}',
-   vq='attribute vec3 p;uniform mat4 M;uniform float G;void main(){gl_Position=M*vec4(p.x,min(p.y,4.*G),p.z,1.);}',fq='precision mediump float;void main(){gl_FragColor=vec4(0.);}';
-  const pr=(v,f)=>{const g=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,x])=>{const h=gl.createShader(t);gl.shaderSource(h,x);gl.compileShader(h);gl.attachShader(g,h)});gl.linkProgram(g);return gl.getProgramParameter(g,gl.LINK_STATUS)?g:null},A=pr(vs,fs),B=pr(vq,fq);if(!A||!B)return o;
-  const bf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return b},bp=bf(P),bq=bf(Q),np=P.length/8,nq=Q.length/3,U=(g,n)=>gl.getUniformLocation(g,n),at=(g,n,z,st,of)=>{const l=gl.getAttribLocation(g,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,st,of)};
-  let on=false,vis=true,mx=0,W=0,H=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/innerWidth*2-1},{passive:true});let cx=0;
+   vq='attribute vec3 p;uniform mat4 M;uniform float G;void main(){gl_Position=M*vec4(p.x,min(p.y,4.3*G),p.z,1.);}',fq='precision mediump float;void main(){gl_FragColor=vec4(0.);}';
+  const pr=(v,f)=>{const g=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,x])=>{const h=gl.createShader(t);gl.shaderSource(h,x);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(h));gl.attachShader(g,h)});gl.linkProgram(g);return gl.getProgramParameter(g,gl.LINK_STATUS)?g:null},A=pr(vs,fs),B=pr(vq,fq);if(!A||!B)return o;
+  const mem={},U=(g,n)=>gl.getUniformLocation(g,n),at=(g,n,z,st,of)=>{const l=gl.getAttribLocation(g,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,st,of)};
+  const model=()=>{const s=SC[cur],k=s.key?s.key():0;let m=mem[cur];if(!m||m.k!==k){if(m){gl.deleteBuffer(m.p);gl.deleteBuffer(m.q)}m=mem[cur]=build(s.make);m.k=k}return m};
+  let on=false,vis=true,mx=0,W=0,H=0,cx=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mx=e.clientX/innerWidth*2-1},{passive:true});
   const nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  function draw(ms){const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(!w)return;if(W!==w*dp|0||H!==h*dp|0){W=cv.width=w*dp|0;H=cv.height=h*dp|0}
-    cx+=(mx-cx)*.05;const sc=Math.min(1,scrollY/700),an=.62+cx*.22+sc*.5,ph=ms/9000+sc*2.2+.75,e=[Math.sin(an)*11,3.7-sc*1.4,Math.cos(an)*11],f=nrm([-e[0],1.78-e[1],-e[2]]),rt=nrm(crs(f,[0,1,0])),up=crs(rt,f);
-    const fl=4.05*Math.min(1,(w/h)*.98),as=w/h,n=.1,z=40,V=[rt[0],up[0],-f[0],0,rt[1],up[1],-f[1],0,rt[2],up[2],-f[2],0,-dt(rt,e),-dt(up,e),dt(f,e),1],pj=[fl/as,0,0,0,0,fl,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0],M=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)M[i*4+j]=pj[j]*V[i*4]+pj[4+j]*V[i*4+1]+pj[8+j]*V[i*4+2]+pj[12+j]*V[i*4+3];
+  function draw(ms){const w=cv.clientWidth,h=cv.clientHeight,dp=Math.min(devicePixelRatio||1,2);if(!w||!cur)return;const s=SC[cur],m=model();if(W!==(w*dp|0)||H!==(h*dp|0)){W=cv.width=w*dp|0;H=cv.height=h*dp|0}
+    for(const i in E)E[i]=still||i==='sel'?X[i]:E[i]+(X[i]-E[i])*.07;
+    cx+=(mx-cx)*.05;const sc=Math.min(1,scrollY/700),an=s.an+cx*.22+sc*.5,ph=ms/9000+sc*2.2+.75,e=[Math.sin(an)*11,s.ey-sc*1.4,Math.cos(an)*11],f=nrm([-e[0],s.ty-e[1],-e[2]]),rt=nrm(crs(f,[0,1,0])),up=crs(rt,f);
+    const as=w/h,fl=s.fl*Math.min(1,as*(s.fl<3.6?.86:.98)),n=.1,z=40,V=[rt[0],up[0],-f[0],0,rt[1],up[1],-f[1],0,rt[2],up[2],-f[2],0,-dt(rt,e),-dt(up,e),dt(f,e),1],pj=[fl/as,0,0,0,0,fl,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0],M=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)M[i*4+j]=pj[j]*V[i*4]+pj[4+j]*V[i*4+1]+pj[8+j]*V[i*4+2]+pj[12+j]*V[i*4+3];
     const sx=1.05*Math.sin(ph),bk=[Math.sin(an),0,Math.cos(an)],Ld=nrm([rt[0]*sx+bk[0]*.3,.62,rt[2]*sx+bk[2]*.3]);
-    gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
-    gl.useProgram(B);gl.bindBuffer(gl.ARRAY_BUFFER,bq);at(B,'p',3,0,0);gl.uniformMatrix4fv(U(B,'M'),false,M);gl.uniform1f(U(B,'G'),o.grow);gl.drawArrays(gl.TRIANGLES,0,nq);
-    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.useProgram(A);gl.bindBuffer(gl.ARRAY_BUFFER,bp);at(A,'p',3,32,0);at(A,'n',3,32,12);at(A,'k',2,32,24);
-    gl.uniformMatrix4fv(U(A,'M'),false,M);gl.uniform3fv(U(A,'L'),Ld);gl.uniform3fv(U(A,'E'),e);gl.uniform1f(U(A,'S'),Math.max(1.25,h/330)*dp);gl.uniform1f(U(A,'G'),o.grow);gl.drawArrays(gl.POINTS,0,np);gl.depthMask(true)}
+    gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);for(let i=0;i<4;i++)gl.disableVertexAttribArray(i);
+    if(m.q){gl.useProgram(B);gl.bindBuffer(gl.ARRAY_BUFFER,m.q);at(B,'p',3,0,0);gl.uniformMatrix4fv(U(B,'M'),false,M);gl.uniform1f(U(B,'G'),o.grow);gl.drawArrays(gl.TRIANGLES,0,m.nq)}
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.useProgram(A);gl.bindBuffer(gl.ARRAY_BUFFER,m.p);at(A,'p',3,36,0);at(A,'n',3,36,12);at(A,'k',3,36,24);
+    const a=[],b=[];for(let i=0;i<16;i++){const t=m.B[i]||[0,0,0,0,0,0];a.push(t[0],t[1],t[2]);b.push(t[3],t[4],t[5])}gl.uniform3fv(U(A,'Ba'),a);gl.uniform3fv(U(A,'Bb'),b);gl.uniform1i(U(A,'N'),Math.min(16,m.B.length));
+    gl.uniform4f(U(A,'X'),E.sand,E.done,E.sel,E.tilt);gl.uniform1f(U(A,'T'),ms/1000%1000);gl.uniformMatrix4fv(U(A,'M'),false,M);gl.uniform3fv(U(A,'L'),Ld);gl.uniform3fv(U(A,'E'),e);gl.uniform1f(U(A,'S'),Math.max(1.25,h/330)*dp*m.sz);gl.uniform1f(U(A,'G'),o.grow);gl.drawArrays(gl.POINTS,0,m.np);gl.depthMask(true)}
   let prev=0,slow=0,every=small?2:1,tick=0; // half rate on phones; slows further if frames run late
   const loop=ms=>{if(!cv.isConnected||!vis){on=false;return}if(prev&&ms-prev<400)slow=slow*.95+(ms-prev)*.05;prev=ms;if(slow>38&&every<4){every++;slow=16}if(!document.hidden&&tick++%every===0)draw(ms);if(!still)requestAnimationFrame(loop);else on=false};
   function kick(){if(!on){on=true;requestAnimationFrame(loop)}}
   const seeIO=new IntersectionObserver(x=>{vis=x.at(-1).isIntersecting;if(vis&&cv.isConnected)kick()});seeIO.observe(cv);const obRO=new ResizeObserver(kick);obRO.observe(cv);return o})();
+// Hero shared by every tab: a 3D model, two words around it and two notes
+const hero=(a,b,hi,lo,cl='')=>{const c=(x,k)=>`<${x[2]?.[0]==='#'?`a href="${x[2]}"`:x[2]?`button data-go="${x[2]}"`:'div'} class="cal ${k}">${x[0]}<b id="cal-${k}">${x[1]}</b></${x[2]?.[0]==='#'?'a':x[2]?'button':'div'}>`;return`<div class="hero ${cl}"><div id="scene"></div><${cl==='home'?'p':'h1'} class="lead" aria-label="${a} ${b}"><span aria-hidden="true">${a}</span><span aria-hidden="true">${b}</span></${cl==='home'?'p':'h1'}>${c(hi,'hi')}${c(lo,'lo')}</div>`};
 // Motion (GSAP). The page works the same if the library is missing or reduced motion is on
 const G=window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion:reduce)').matches?window.gsap:null;if(G)G.registerPlugin(ScrollTrigger);
 const pose={rx:9,ry:0,sx:0},setPose=()=>{const r=document.documentElement.style;r.setProperty('--rx',pose.rx.toFixed(2)+'deg');r.setProperty('--ry',pose.ry.toFixed(2)+'deg');r.setProperty('--sx',pose.sx.toFixed(1))};
@@ -338,9 +390,9 @@ function motion(v){if(!G)return;
   G.utils.toArray('.cols section,.pn').forEach(el=>G.from(el,{y:64,rotateX:-16,opacity:.8,transformPerspective:900,transformOrigin:'50% 0%',ease:'none',scrollTrigger:{trigger:el,start:'clamp(top 104%)',end:'clamp(top 74%)',scrub:true}}));
   const el=$('app').querySelector('.big bdi,.yr bdi,.slab .row b bdi'),txt=el?.textContent,m=txt?.match(/[\d,]+/),n=m?+m[0].replace(/,/g,''):null,key=v+S.cur+S.lang;
   if(fresh){
-    const d=(S.lang?-1:1)*70;G.from('.lead span',{x:i=>i?-d:d,opacity:0,duration:1.5,ease:'power3.out'});G.from('.cal',{opacity:0,duration:1,delay:1.1,stagger:.2});G.fromTo(OB,{grow:0},{grow:1,duration:2.2,ease:'power2.out'});
+    const d=(S.lang?-1:1)*70;if($('scene'))G.from('.lead span',{x:i=>i?-d:d,opacity:0,duration:1.5,ease:'power3.out'});if($('scene'))G.from('.cal',{opacity:0,duration:1,delay:1.1,stagger:.2});if($('scene'))G.fromTo(OB,{grow:0},{grow:1,duration:2.2,ease:'power2.out'});
     if($('app').querySelector('.slab')){G.from('.slab',{y:110,opacity:0,duration:1.2,ease:'power3.out'});G.from(pose,{rx:58,sx:-60,duration:1.5,ease:'power3.out',onUpdate:setPose});G.from('.slab>.w>*',{y:22,opacity:0,duration:.8,stagger:.08,delay:.25,ease:'power2.out'})}
-    G.from('.w>section>h1,#list,.chips,.f',{y:26,opacity:0,duration:.8,stagger:.08,ease:'power2.out'})
+    if(document.querySelector('#list,.chips,.f'))G.from('#list,.chips,.f',{y:26,opacity:0,duration:.8,stagger:.08,ease:'power2.out'})
   }else if(el&&lastN&&lastN.key===key&&n!==null&&lastN.n!==n){const o={n:lastN.n};
     G.to(o,{n,duration:.9,ease:'power2.out',onUpdate:()=>{el.textContent=txt.replace(m[0],num(o.n,0))},onComplete:()=>{el.textContent=txt}});
     G.fromTo(pose,{sx:pose.sx-55},{sx:pose.sx,duration:1.1,ease:'power2.out',onUpdate:setPose})}
@@ -353,7 +405,7 @@ function render(){
   $('brand').innerHTML=(S.lang?'<b lang="en">AMAD</b><small lang="ar">أمد</small>':'<b lang="ar">أمد</b><small lang="en">AMAD</small>')+(view()==='home'?'':`<span>${t('tag')}</span>`);document.title=S.lang?'AMAD أمد':'أمد AMAD';$('notet').textContent=t({time:'noteT',tools:'noteL',learn:'noteL'}[view()]||'note');$('lang').textContent=S.lang?'العربية':'English';
   $('cur').ariaLabel=t('curl');$('cur').innerHTML=Object.keys(FX).map(c=>`<option value="${c}" ${c===S.cur?'selected':''}>${c}</option>`).join('');
   const v=view();$('nav').innerHTML=['home','market','time','tools','learn'].map(k=>`<a href="#${k}" ${k===(v==='orders'?'home':v)?'aria-current="page"':''}>${IC[k]}<span>${t(k)}</span></a>`).join('');
-  $('foot').innerHTML=`<b>${S.lang?'AMAD':'أمد'}</b><p>${L('تطبيق تعليمي للتدريب بفلوس افتراضية. أمد مش شركة سمسرة، ومش بيستقبل فلوس، ومش بيقدم نصيحة استثمارية.','An educational app for practising with virtual money. AMAD is not a broker, takes no money and gives no investment advice.')}</p>`;$('app').innerHTML=V[v]();document.body.dataset.v=v;OB.mount();if(v==='market'){$('q').value=query;list()}if(v==='tools'){gainOut();$('fa').value=fb.a;$('fbb').value=fb.b;$('fsend').href=wa(fbText())}
+  $('foot').innerHTML=`<b>${S.lang?'AMAD':'أمد'}</b><p>${L('تطبيق تعليمي للتدريب بفلوس افتراضية. أمد مش شركة سمسرة، ومش بيستقبل فلوس، ومش بيقدم نصيحة استثمارية.','An educational app for practising with virtual money. AMAD is not a broker, takes no money and gives no investment advice.')}</p>`;$('app').innerHTML=V[v]();document.body.dataset.v=v;OB.mount(v,{sand:(()=>{const m=TM();return m.on?(YN-m.y)/(YN-2015):(YN-m.start)/(YN-2015)})(),done:S.les.length,sel:filt?['EG','SA','AE'].indexOf(filt):-1});if(v==='market'){$('q').value=query;list()}if(v==='tools'){gainOut();$('fa').value=fb.a;$('fbb').value=fb.b;$('fsend').href=wa(fbText())}
   motion(v)
 }
 let tm;const toast=m=>{$('toast').textContent=m;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2600)};
@@ -370,7 +422,7 @@ const digits=x=>{x=x.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).re
 function sum(){const q=qn(),er=check(D.id,q,D.side),k=er==='bad'?null:quote(D.id,q,D.side);
   $('sum').innerHTML=(k?`<dl><dt>${t('sub')}</dt><dd>${M(k.sub)}</dd><dt>${t('fee')}</dt><dd>${M(k.fee)}</dd><dt>${t(D.side==='buy'?'tot':'get')}</dt><dd>${M(k.tot)}</dd>${er?'':`<dt>${t('left')}</dt><dd>${M(S.cash+(D.side==='buy'?-k.tot:k.tot))}</dd>`}</dl>`:'')+(er?`<p class="dn" style="margin-block:12px">${t(er)}</p>`:'')+`<button class="b p" id="go" ${er?'disabled':''}>${t(D.side)}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.co)sheet(d.co);else if(d.day)advance(+d.day);else if(d.go==='scam'){location.hash='tools';setTimeout(()=>$('s-scam')?.scrollIntoView(),60)}else if(d.go)d.go==='day'?advance(1):location.hash=d.go;
+  if(d.co)sheet(d.co);else if(d.day)advance(+d.day);else if(d.go==='scam'||d.go==='gain'){const id='s-'+d.go;location.hash='tools';setTimeout(()=>$(id)?.scrollIntoView(),60)}else if(d.go)d.go==='day'?advance(1):location.hash=d.go;
   else if(d.mix){const m=TM(),i=+d.mix,n=m.mix[i]+ +d.d;if(n>=0&&m.mix.reduce((a,b)=>a+b)+ +d.d<=100){m.mix[i]=n;save();render();document.querySelector(`[data-mix="${i}"][data-d="${d.d}"]`)?.focus({preventScroll:true})}}
   else if(b.id==='tmgo'){const m=TM(),a=digits($('tma').value);if(!(a>=1000&&a<=1e9)){toast(L('اكتب مبلغ من 1,000 جنيه أو أكتر.','Enter an amount of 1,000 pounds or more.'));return}m.amt=a;m.start=+$('tmy').value;m.y=m.start;m.v=a;m.log=[a];m.on=1;save();render();scrollTo(0,0)}
   else if(b.id==='tmn'){const m=TM();if(m.y<YN){m.v=stepYear(m.v,m.mix,m.y);m.y++;m.log.push(m.v);if(m.y===YN)S.tmDone=1;save();render();scrollTo(0,0)}}
@@ -385,22 +437,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='reset'){if(b.dataset.sure){const{lang,cur}=S;S={...fresh(),lang,cur};save();location.hash='home';render()}else{b.dataset.sure=1;b.textContent=t('reset2')}}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value;list()}if(e.target.id==='n')sum();
   const i=e.target.id,m={ga:'a',gb:'b',gy1:'y1',gy2:'y2'}[i];if(m){gainIn()[m]=digits(e.target.value);if(!isNaN(gainIn()[m]))save();gainOut()}
-  if(i==='tma'){const a=digits(e.target.value);if(a>0){TM().amt=a;save()}}if(i==='tmy'){TM().start=+e.target.value;save()}
+  if(i==='tma'){const a=digits(e.target.value);if(a>0){TM().amt=a;save()}}if(i==='tmy'){TM().start=+e.target.value;save();OB.X.sand=(YN-TM().start)/(YN-2015);$('cal-lo').textContent=L(`آخر ${TM().start}`,`end of ${TM().start}`)}
   if(i==='fa'||i==='fbb'){fb[i==='fa'?'a':'b']=e.target.value;$('fsend').href=wa(fbText())}});
 $('cur').addEventListener('change',e=>{S.cur=e.target.value;save();render()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 // A freshly opened link always starts on the portfolio; a refresh or Back keeps the page
 if(location.hash&&performance.getEntriesByType('navigation')[0]?.type==='navigate')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-{const c=$('sky'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),root=document.documentElement.style;let W=0,Hh=760,last=0,px=0;
-  const size=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=c.clientWidth;c.width=W*d;c.height=Hh*d;x.setTransform(d,0,0,d,0,0);draw(last)};
-  function draw(ms){const T=ms/5200,sc=scrollY*.0016;x.clearRect(0,0,W,Hh);x.lineWidth=1;const hz=Hh*.2,step=Math.max(9,W/90);
-    for(let i=0;i<30;i++){const z=1+i*.24,k=1/z;x.beginPath();for(let sx=-step;sx<=W+step;sx+=step){const wx=(sx-W/2-px*30*k)*z/420,h=Math.sin(wx*1.15+T+z*.8)*.6+Math.sin(wx*.42-T*.7+z*1.7+sc*3)*.9,y=hz+(410-h*92)*k;sx<0?x.moveTo(sx,y):x.lineTo(sx,y)}
-      x.strokeStyle=`rgba(168,196,235,${(.36*k**.7*Math.min(1,(30-i)/8)).toFixed(3)})`;x.stroke()}}
-  const loop=ms=>{if(W&&!document.hidden&&scrollY<Hh&&ms-last>32){last=ms;draw(ms)}if(!still.matches)requestAnimationFrame(loop)};
+{const still=matchMedia('(prefers-reduced-motion:reduce)');let px=0;
   const tilt=(ry=0)=>{const q=Math.min(1,scrollY/320),to={rx:9*(1-q),ry,sx:ry*7+q*40};if(G)G.to(pose,{...to,duration:1.1,ease:'power3.out',overwrite:'auto',onUpdate:setPose});else{Object.assign(pose,to);setPose()}};
   addEventListener('scroll',()=>{if(!still.matches)tilt(px*5)},{passive:true});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still.matches){px=e.clientX/innerWidth*2-1;tilt(px*5)}},{passive:true});
-  const skyRO=new ResizeObserver(size);skyRO.observe(c);setPose();requestAnimationFrame(loop)}
+  setPose()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 const boot=d=>{if(d?.S)S=Object.assign(fresh(),d.S);render()};
 hot?.ready?hot.ready(boot):boot();
