@@ -1,4 +1,7 @@
-// AMAD helper server (Vercel function). The key lives only in the ANTHROPIC_API_KEY setting on the server, never in this file.
+// AMAD helper server (Vercel function). It reaches Claude through Vercel AI Gateway with the short-lived token Vercel gives each request, so there is no key to store or leak.
+const GATE = 'https://ai-gateway.vercel.sh/v1';
+const tokenOf = req => req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '';
+let ok = { t: 0, v: false }; // whether the AI last answered, remembered for a few minutes
 const ALLOWED = ['https://mohanadmetawea5-creator.github.io'];
 const GOES = ['home', 'market', 'time', 'gain', 'scam', 'learn'];
 const SYSTEM = `You are the helper inside AMAD (أمد), an educational app where beginners in Egypt and Egyptians abroad practise investing with virtual money.
@@ -34,7 +37,15 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(200).json({ ready: !!process.env.ANTHROPIC_API_KEY });
+    const token = tokenOf(req);
+    if (token && Date.now() - ok.t > 3e5) {
+      try {
+        const r = await fetch(`${GATE}/credits`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(6000) });
+        const j = await r.json();
+        ok = { t: Date.now(), v: r.ok && Number(j.balance) > 0 };
+      } catch (e) { ok = { t: Date.now() - 27e4, v: false }; }
+    }
+    return res.status(200).json({ ready: !!token && ok.v });
   }
   const origin = req.headers.origin || '', same = origin === `https://${req.headers.host}`;
   if (!same && !ALLOWED.includes(origin)) return res.status(403).json({ error: 'origin' });
@@ -46,7 +57,8 @@ export default async function handler(req, res) {
     return res.status(204).end();
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
-  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'not set up' });
+  const token = tokenOf(req);
+  if (!token) return res.status(503).json({ error: 'not set up' });
   if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x')) return res.status(429).json({ error: 'limit' });
 
   const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -59,17 +71,18 @@ export default async function handler(req, res) {
   messages.at(-1).content = `<practice_data>${ctx.replace(/</g, '')}</practice_data>\n${messages.at(-1).content}`;
 
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const r = await fetch(`${GATE}/messages`, {
       method: 'POST',
-      headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 1500, output_config: { effort: 'low' }, system: SYSTEM, messages }),
+      headers: { authorization: `Bearer ${token}`, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: 'anthropic/claude-haiku-5.5', max_tokens: 1500, output_config: { effort: 'low' }, system: SYSTEM, messages }),
       signal: AbortSignal.timeout(22000)
     });
-    if (!r.ok) { console.error('AI error', r.status); return res.status(502).json({ error: 'ai' }); }
+    if (!r.ok) { ok = { t: Date.now(), v: false }; console.error('AI error', r.status, (await r.text()).slice(0, 400)); return res.status(502).json({ error: 'ai' }); }
     const j = await r.json();
     let text = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim(), go = '';
     text = text.replace(/\n?\s*PAGE:\s*(\w+)\s*$/i, (_, g) => { go = GOES.includes(g.toLowerCase()) ? g.toLowerCase() : ''; return ''; }).trim();
     if (!text) return res.status(502).json({ error: 'empty' });
+    ok = { t: Date.now(), v: true };
     return res.status(200).json({ text, go });
   } catch (e) { console.error('AI failed', e.name); return res.status(504).json({ error: 'timeout' }); }
 }
